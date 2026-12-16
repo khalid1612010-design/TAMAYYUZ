@@ -42,6 +42,7 @@
     l1ChallengeFeedback: null,
     l2Screen: 1,
     l2ClassQuestionOpen: false,
+    l2PredictGameSelected: null,
     l2QuickChallengeDraft: '',
     l2QuickChallengeDone: false,
     l2HomeMissionDraft: [
@@ -62,6 +63,31 @@
       { prompt: '', dish: '' },
       { prompt: '', dish: '' }
     ],
+    l4Screen: 1,
+    l4MysteryOpen: false,
+    l4ThinkDraft: '',
+    l4ThinkOpen: false,
+    l4LieSelected: null,
+    l4LabInspected: {},
+    l4LabVerdicts: {},
+    l4HomeMissionDraft: [
+      { question: '', reply: '', verdict: '✅ اكتشف الخطأ وصححه' },
+      { question: '', reply: '', verdict: '✅ اكتشف الخطأ وصححه' },
+      { question: '', reply: '', verdict: '✅ اكتشف الخطأ وصححه' }
+    ],
+    l5Screen: 1,
+    l5Understood: {},
+    l5RiddleOpen: false,
+    l5P1ThinkDraft: '',
+    l5P1ThinkDone: false,
+    l5P2ThinkOpen: false,
+    l5HeroDraft: {
+      name: '',
+      look: '',
+      trait: '',
+      setting: '',
+      artStyle: ''
+    },
     selectedBookAnswer: null,
     bookCheckFeedback: null,
     missionSelectedOption: null,
@@ -1926,6 +1952,16 @@
       )
       .join('');
 
+    const renderPosterCard = (screenObj) => `
+      <div class="l2-book-image-card" data-l2-zoom-img="${escapeHtml(screenObj.imagePath)}" data-l2-zoom-title="${escapeHtml(screenObj.title)}" role="button" tabindex="0" title="اضغط لتكبير صفحة الكتاب">
+        <div class="l2-poster-toolbar">
+          <span class="pill pill-blue">📖 صفحة من الكتاب التفاعلي</span>
+          <span class="l2-zoom-pill">🔍 اضغط لتكبير الصورة</span>
+        </div>
+        <img src="${escapeHtml(screenObj.imagePath)}" alt="${escapeHtml(screenObj.imageAlt || screenObj.title)}" class="l2-book-poster-img" loading="eager" />
+      </div>
+    `;
+
     let screenContentHtml = '';
 
     if (screenNum === 1) {
@@ -1939,16 +1975,20 @@
 
         <div class="l2-compare-grid">
           ${currentScreen.comparisons
-            .map(
-              (c) => `
-                <div class="l2-compare-card ${c.color}">
-                  <h4><span>${c.icon}</span><span>${c.title}</span></h4>
-                  <p style="font-size:0.96rem;line-height:1.85;color:var(--navy);">${c.desc}</p>
-                </div>
-              `
-            )
-            .join('')}
+            ? ''
+            : currentScreen.explanationCards
+                .map(
+                  (c) => `
+                    <div class="l2-compare-card ${c.color}">
+                      <h4><span>${c.icon}</span><span>${c.title}</span></h4>
+                      <p style="font-size:0.96rem;line-height:1.85;color:var(--navy);">${c.desc}</p>
+                    </div>
+                  `
+                )
+                .join('')}
         </div>
+
+        ${renderPosterCard(currentScreen)}
 
         <div class="class-question-box">
           <div style="flex:1;">
@@ -1989,12 +2029,32 @@
             .join('')}
         </div>
 
-        <div class="l2-tip-banner">
-          <strong>${currentScreen.importantTip.title}</strong>
-          <span>${currentScreen.importantTip.text}</span>
+        ${renderPosterCard(currentScreen)}
+
+        <div class="l2-hero-alerts-box">
+          <div class="l2-hero-alerts-title">${currentScreen.heroAlerts.heading}</div>
+          <div class="l2-hero-alerts-grid">
+            ${currentScreen.heroAlerts.items
+              .map(
+                (item) => `
+                  <div class="l2-hero-alert-item">
+                    <div class="l2-alert-icon">${item.icon}</div>
+                    <div>
+                      <strong>${item.title}</strong>
+                      <p>${item.text}</p>
+                    </div>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
         </div>
       `;
     } else if (screenNum === 3) {
+      const pg = currentScreen.predictGame;
+      const predChosen = uiState.l2PredictGameSelected;
+      const predCorrect = predChosen === pg.correctIndex;
+
       screenContentHtml = `
         <div style="text-align:center;">
           <div class="l1-poster-title">${currentScreen.title}</div>
@@ -2002,18 +2062,38 @@
 
         <div class="ipo-intro-banner">${currentScreen.intro}</div>
 
-        <div class="l2-life-grid">
-          ${currentScreen.lifeExamples
-            .map(
-              (ex) => `
-                <div class="l2-life-card ${ex.color}">
-                  <div class="l2-life-icon">${ex.icon}</div>
-                  <h4>${ex.title}</h4>
-                  <p style="font-size:0.94rem;color:var(--navy);line-height:1.75;">${ex.desc}</p>
-                </div>
-              `
-            )
-            .join('')}
+        ${renderPosterCard(currentScreen)}
+
+        <!-- Quick Prediction Word Game -->
+        <div class="l2-predict-game-card">
+          <div class="card-title-row" style="margin-bottom:8px;">
+            <h3 class="card-title" style="margin:0;">${pg.heading}</h3>
+            <span class="pill pill-purple">لعبة العقل الذكي</span>
+          </div>
+          <p class="daily-question-text" style="margin-bottom:10px;">${pg.question}</p>
+          <div class="l2-predict-options">
+            ${pg.options
+              .map((opt, idx) => {
+                let cls = 'daily-opt-btn';
+                if (predChosen === idx) {
+                  cls += idx === pg.correctIndex ? ' correct' : ' wrong';
+                }
+                return `
+                  <button type="button" class="${cls}" data-l2-pred-opt="${idx}">
+                    <span>${opt}</span>
+                    ${predChosen === idx && idx === pg.correctIndex ? '<span>✓</span>' : ''}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+          ${
+            predChosen !== null
+              ? `<div class="daily-feedback" style="background:${predCorrect ? 'var(--mint-soft)' : 'var(--yellow-soft)'};color:${predCorrect ? '#065F46' : '#92400E'};">
+                   ${predCorrect ? `🎉 ${pg.explanation}` : '😄 قريبة! فكر في المثل الشعبي المشهور: «القرد في عين أمه...» وجرّب تاني!'}
+                 </div>`
+              : ''
+          }
         </div>
 
         <div class="l2-quick-challenge">
@@ -2037,10 +2117,21 @@
 
       screenContentHtml = `
         <div style="text-align:center;">
-          <div class="l1-poster-title">${currentScreen.title}</div><br>
-          <span class="pill pill-purple" style="font-size:0.9rem;padding:6px 14px;margin-top:6px;">
-            🏝️ ${currentScreen.islandName} • 🏅 وسام الحصة: ${currentScreen.badgeName}
-          </span>
+          <div class="l1-poster-title">${currentScreen.title}</div>
+        </div>
+
+        ${renderPosterCard(currentScreen)}
+
+        <!-- Highlighted Practical Class Mission Card -->
+        <div class="l2-lab-launcher-card">
+          <div>
+            <h3>${currentScreen.lab.heading}</h3>
+            <p>${currentScreen.lab.desc}</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="l2-scroll-to-lab-btn">
+            <i data-lucide="camera"></i>
+            <span>${currentScreen.lab.ctaLabel}</span>
+          </button>
         </div>
 
         <!-- Client-Side AI Image Trainer Lab Mount -->
@@ -2091,6 +2182,10 @@
               <i data-lucide="save"></i>
               <span>${isHomeSaved ? 'تحديث مهمة البيت' : 'حفظ مهمة البيت'}</span>
             </button>
+            <button type="button" class="btn btn-outline no-print" id="l2-print-mission-btn">
+              <i data-lucide="printer"></i>
+              <span>طباعة جدول المهمة</span>
+            </button>
             ${
               !isInstructor && isHomeSaved
                 ? `<button type="button" class="btn btn-mint" id="l2-open-missions-after-save">
@@ -2099,6 +2194,21 @@
                    </button>`
                 : ''
             }
+          </div>
+        </div>
+
+        <!-- Encouraging Session Reward Badge Footer -->
+        <div class="l2-footer-badge-bar">
+          <div class="l3-island-tag">
+            <span>🏝️</span>
+            <span>${currentScreen.islandName}</span>
+          </div>
+          <div class="l3-badge-banner">
+            <span>🏅</span>
+            <div>
+              <small>وسام الحصة:</small>
+              <strong>${currentScreen.badgeName}</strong>
+            </div>
           </div>
         </div>
       `;
@@ -2220,6 +2330,34 @@
       });
     }
 
+    mainContent.querySelectorAll('[data-l2-zoom-img]').forEach((card) => {
+      const openImgModal = () => {
+        const src = card.getAttribute('data-l2-zoom-img');
+        const title = card.getAttribute('data-l2-zoom-title') || 'صفحة من الكتاب الرقمي';
+        openModal(
+          `
+            <div style="text-align:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+                <strong style="font-size:1.05rem;color:var(--navy);">${escapeHtml(title)}</strong>
+                <button type="button" class="btn btn-sm btn-outline" id="modal-close-btn">إغلاق ✕</button>
+              </div>
+              <img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" style="width:100%;max-height:78vh;object-fit:contain;border-radius:16px;border:1.5px solid var(--border);" />
+            </div>
+          `,
+          true
+        );
+        const closeBtn = document.getElementById('modal-close-btn');
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      };
+      card.addEventListener('click', openImgModal);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openImgModal();
+        }
+      });
+    });
+
     if (screenNum === 1) {
       const qBtn = document.getElementById('l2-class-q-btn');
       if (qBtn) {
@@ -2231,6 +2369,16 @@
     }
 
     if (screenNum === 3) {
+      mainContent.querySelectorAll('[data-l2-pred-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          uiState.l2PredictGameSelected = Number(btn.dataset.l2PredOpt);
+          if (uiState.l2PredictGameSelected === currentScreen.predictGame.correctIndex) {
+            showToast('برافو! توقعت الكلمة الجاية في ثانية 🧠✨');
+          }
+          renderApp();
+        });
+      });
+
       const qInput = document.getElementById('l2-quick-ch-input');
       const qSubmit = document.getElementById('l2-quick-ch-btn');
       if (qInput) {
@@ -2252,6 +2400,19 @@
     }
 
     if (screenNum === 4) {
+      const scrollToLabBtn = document.getElementById('l2-scroll-to-lab-btn');
+      if (scrollToLabBtn) {
+        scrollToLabBtn.addEventListener('click', () => {
+          const mount = document.getElementById('lesson2-ai-lab-mount');
+          if (mount) mount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      const printMissionBtn = document.getElementById('l2-print-mission-btn');
+      if (printMissionBtn) {
+        printMissionBtn.addEventListener('click', () => window.print());
+      }
+
       if (AI_LAB) {
         const labAlreadyDone =
           Array.isArray(progress.earnedBadges) &&
@@ -2395,6 +2556,56 @@
         renderApp,
         bindBookTabEvents,
         setView,
+        launchConfetti
+      });
+      return;
+    }
+    if (lesson.id === 4 && lesson.book.mode === 'interactive_4screens' && window.TAMAYYUZ_LESSON4) {
+      window.TAMAYYUZ_LESSON4.render({
+        lesson,
+        progress,
+        isInstructor,
+        zoomActive,
+        tabsHtml,
+        state,
+        uiState,
+        DATA,
+        DB,
+        mainContent,
+        escapeHtml,
+        showToast,
+        setGlobalLoading,
+        saveShortSubmissionToDB,
+        renderApp,
+        bindBookTabEvents,
+        setView,
+        openModal,
+        closeModal,
+        launchConfetti
+      });
+      return;
+    }
+    if (lesson.id === 5 && lesson.book.mode === 'interactive_4screens' && window.TAMAYYUZ_LESSON5) {
+      window.TAMAYYUZ_LESSON5.render({
+        lesson,
+        progress,
+        isInstructor,
+        zoomActive,
+        tabsHtml,
+        state,
+        uiState,
+        DATA,
+        DB,
+        mainContent,
+        escapeHtml,
+        showToast,
+        setGlobalLoading,
+        saveShortSubmissionToDB,
+        renderApp,
+        bindBookTabEvents,
+        setView,
+        openModal,
+        closeModal,
         launchConfetti
       });
       return;
