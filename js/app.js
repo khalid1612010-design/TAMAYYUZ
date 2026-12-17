@@ -29,8 +29,10 @@
   let uiState = {
     avatarTab: 'bases',
     l1Screen: 1,
+    l1InstructorTrack: 'kids',
     l1PixelZoom: 1,
     l1ClassQuestionOpen: false,
+    l1ActiveStage: 'input',
     l1LightSwitchOn: false,
     l1MessageSent: false,
     l1DiscoveryDraft: [
@@ -55,9 +57,13 @@
     l3SandwichOpen: false,
     l3PlanetDraft: '',
     l3PlanetFeedback: null,
+    l3PlanetHintOpen: false,
     l3ClassQuestionOpen: false,
+    l3P3AnswerDraft: '',
+    l3P3AnswerFeedback: null,
     l3LabScenario: 'story',
     l3LabStage: 'lazy',
+    l3LabCompareMode: false,
     l3HomeMissionDraft: [
       { prompt: '', dish: '' },
       { prompt: '', dish: '' },
@@ -88,6 +94,15 @@
       setting: '',
       artStyle: ''
     },
+    l6Screen: 1,
+    l6Understood: {},
+    l6RiddleOpen: false,
+    l6P2ThinkDraft: '',
+    l6P2ThinkDone: false,
+    l6StoryboardRows: null,
+    l6QuizSelected: {},
+    l6QuizSolved: {},
+    l6QuizFeedback: {},
     selectedBookAnswer: null,
     bookCheckFeedback: null,
     missionSelectedOption: null,
@@ -1060,7 +1075,7 @@
       <div style="margin-top:20px;" class="card">
         <div class="card-title-row">
           <h3 class="card-title"><i data-lucide="list-checks"></i> دليل الدروس الثمانية</h3>
-          <span class="pill pill-mint">جميع الجزر 1–8 متاحة للفتح!</span>
+          <span class="pill pill-mint">رحلتك التفاعلية عبر 8 جزر تعليمية</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;">
           ${DATA.LESSONS.map((l) => {
@@ -2530,6 +2545,33 @@
     const zoomActive = isInstructor && Boolean(state.instructorSettings && state.instructorSettings.zoomTeachingMode);
 
     if (lesson.id === 1 && lesson.book.mode === 'interactive_4screens') {
+      if (window.TAMAYYUZ_LESSON1) {
+        window.TAMAYYUZ_LESSON1.render({
+          lesson,
+          progress,
+          isInstructor,
+          zoomActive,
+          tabsHtml,
+          state,
+          uiState,
+          DATA,
+          DB,
+          mainContent,
+          escapeHtml,
+          showToast,
+          setGlobalLoading,
+          saveShortSubmissionToDB,
+          drawCatPixelLab,
+          persistState,
+          renderApp,
+          bindBookTabEvents,
+          setView,
+          openModal,
+          closeModal,
+          launchConfetti
+        });
+        return;
+      }
       renderLesson1InteractiveBook(lesson, progress, isInstructor, zoomActive, tabsHtml);
       return;
     }
@@ -2556,6 +2598,8 @@
         renderApp,
         bindBookTabEvents,
         setView,
+        openModal,
+        closeModal,
         launchConfetti
       });
       return;
@@ -2587,6 +2631,31 @@
     }
     if (lesson.id === 5 && lesson.book.mode === 'interactive_4screens' && window.TAMAYYUZ_LESSON5) {
       window.TAMAYYUZ_LESSON5.render({
+        lesson,
+        progress,
+        isInstructor,
+        zoomActive,
+        tabsHtml,
+        state,
+        uiState,
+        DATA,
+        DB,
+        mainContent,
+        escapeHtml,
+        showToast,
+        setGlobalLoading,
+        saveShortSubmissionToDB,
+        renderApp,
+        bindBookTabEvents,
+        setView,
+        openModal,
+        closeModal,
+        launchConfetti
+      });
+      return;
+    }
+    if (lesson.id === 6 && lesson.book.mode === 'interactive_4screens' && window.TAMAYYUZ_LESSON6) {
+      window.TAMAYYUZ_LESSON6.render({
         lesson,
         progress,
         isInstructor,
@@ -2929,6 +2998,12 @@
           completed_levels: nextLevels,
           earned_xp: nextSessionXP
         });
+        if (allLevelsDone && lesson.id === 6) {
+          const sess7Row = (progress.sessionsByNum && progress.sessionsByNum[7]) || {};
+          if (sess7Row.status === 'locked' || !sess7Row.status) {
+            await DB.updateStudentSession(state.currentUser.id, 7, { status: 'unlocked' });
+          }
+        }
         await DB.updateProfileFields(state.currentUser.id, profilePatch);
         const freshBundle = await DB.fetchStudentBundle(state.currentUser.id);
         state.students[state.currentUser.id] = freshBundle;
@@ -3721,7 +3796,10 @@
           uiState.missionFeedback = { ok: true, message: mission.explanation };
           await completeMission(lesson, mission);
         } else {
-          uiState.missionFeedback = { ok: false, message: 'محاولة قريبة! أعد قراءة السؤال أو راجع بطاقة المفهوم في الكتاب الرقمي.' };
+          uiState.missionFeedback = {
+            ok: false,
+            message: lesson.id === 6 ? 'قريب جداً، جرب تاني' : 'محاولة قريبة! أعد قراءة السؤال أو راجع بطاقة المفهوم في الكتاب الرقمي.'
+          };
         }
         renderApp();
         return;
@@ -4035,7 +4113,7 @@
             </div>
             <div style="display:flex;justify-content:space-between;gap:8px;">
               <span>نظام التعلم:</span>
-              <strong style="color:#059669;">مسار فردي خاص (1-on-1)</strong>
+              <strong style="color:#059669;">مسار فردي خاص بك <span dir="ltr">(1-on-1)</span></strong>
             </div>
             <div style="display:flex;justify-content:space-between;gap:8px;">
               <span>الحفظ السحابي:</span>

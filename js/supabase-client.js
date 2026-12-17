@@ -116,6 +116,8 @@ window.TAMAYYUZ_DB = (() => {
       fullName: profile.full_name,
       email: profile.email,
       role: profile.role,
+      ageGroup: profile.age_group === 'teens' ? 'teens' : 'kids',
+      studentPassword: profile.student_password || '',
       xp: Number(profile.xp || 0),
       currentLevel: Number(profile.current_level || 1),
       avatar: profile.avatar || {
@@ -279,6 +281,8 @@ window.TAMAYYUZ_DB = (() => {
         id: prof.id,
         name: prof.full_name,
         email: prof.email,
+        ageGroup: prof.age_group === 'teens' ? 'teens' : 'kids',
+        studentPassword: prof.student_password || '',
         createdAt: prof.created_at
       };
     });
@@ -286,15 +290,23 @@ window.TAMAYYUZ_DB = (() => {
     return { roster, studentsMap };
   }
 
-  async function adminCreateStudent({ fullName, email, password, nextSessionAt }) {
+  async function adminCreateStudent({ fullName, email, password, ageGroup, nextSessionAt }) {
     const sb = getClient();
+    const cleanGroup = ageGroup === 'teens' ? 'teens' : 'kids';
     const { data, error } = await sb.rpc('admin_create_student', {
       p_full_name: fullName,
       p_email: email,
       p_password: password,
-      p_next_session_at: nextSessionAt || null
+      p_next_session_at: nextSessionAt || null,
+      p_age_group: cleanGroup
     });
-    if (error) throw new Error(translateError(error, 'تعذّر إنشاء حساب الطالب.'));
+    if (error) {
+      const msg = (error.message || '').toLowerCase();
+      if (msg.includes('p_age_group') || msg.includes('pgrst202') || msg.includes('could not find the function')) {
+        throw new Error('يرجى تشغيل ملف supabase_migration_age_group_password.sql داخل Supabase SQL Editor أولاً لتفعيل فئة الطالب والرقم السري.');
+      }
+      throw new Error(translateError(error, 'تعذّر إنشاء حساب الطالب.'));
+    }
     return data;
   }
 
