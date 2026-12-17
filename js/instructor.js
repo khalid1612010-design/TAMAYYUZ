@@ -168,6 +168,20 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
           </div>
 
           <div class="input-group" style="margin-bottom:0;">
+            <label>فئة الطالب (المسار التعليمي)</label>
+            <div class="age-group-radio-row" role="radiogroup" aria-label="فئة الطالب">
+              <label class="age-group-option">
+                <input type="radio" name="new-stu-age-group" value="kids" checked />
+                <span>🧒 الصغيرين</span>
+              </label>
+              <label class="age-group-option">
+                <input type="radio" name="new-stu-age-group" value="teens" />
+                <span>🧑‍💻 الكبار</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom:0;">
             <label for="new-stu-email">البريد الإلكتروني لتسجيل الدخول</label>
             <input type="email" id="new-stu-email" placeholder="student@example.com" dir="ltr" style="text-align:left;" required />
           </div>
@@ -199,6 +213,8 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
     document.getElementById('add-student-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const fullName = document.getElementById('new-stu-name').value.trim();
+      const ageGroupEl = document.querySelector('input[name="new-stu-age-group"]:checked');
+      const ageGroup = ageGroupEl && ageGroupEl.value === 'teens' ? 'teens' : 'kids';
       const email = document.getElementById('new-stu-email').value.trim();
       const password = document.getElementById('new-stu-password').value;
       const scheduleRaw = document.getElementById('new-stu-schedule').value;
@@ -218,13 +234,13 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
       submitBtn.innerHTML = '<span>جاري إنشاء الحساب...</span>';
 
       try {
-        const created = await DB.adminCreateStudent({ fullName, email, password, nextSessionAt });
+        const created = await DB.adminCreateStudent({ fullName, email, password, ageGroup, nextSessionAt });
         const dataset = await DB.fetchAdminDataset();
         state.roster = dataset.roster;
         state.students = dataset.studentsMap;
         state.instructorSettings.selectedStudentId = created.id;
         closeModal();
-        showToast(`تم إنشاء حساب الطالب "${fullName}" وتفعيل السيشن الأولى بنجاح!`);
+        showToast(`تم إنشاء حساب الطالب "${fullName}" (فئة ${ageGroup === 'teens' ? 'الكبار' : 'الصغيرين'}) بنجاح!`);
         setView('inst-student-detail');
         renderApp();
       } catch (err) {
@@ -404,7 +420,10 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
                               <div class="inst-mini-avatar">${AVATAR.renderAvatarSVG(p.avatar)}</div>
                               <div>
                                 <strong>${escapeHtml(r.name)}</strong>
-                                <div style="font-size:0.78rem;color:var(--text-muted);">السيشن الحالية: ${currentSess} من 8</div>
+                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                                  <span class="pill ${p.ageGroup === 'teens' ? 'pill-purple' : 'pill-mint'}" style="font-size:0.72rem;padding:2px 8px;">${p.ageGroup === 'teens' ? '🧑‍💻 الكبار' : '🧒 الصغيرين'}</span>
+                                  <span style="font-size:0.78rem;color:var(--text-muted);">السيشن: ${currentSess}/8</span>
+                                </div>
                               </div>
                             </div>
                             <span style="font-size:0.84rem;font-weight:800;color:var(--purple);">⭐ ${p.xp} نجمة</span>
@@ -443,13 +462,13 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
   // 2. STUDENTS LIST (إدارة الطلاب)
   // ========================================================================
   function renderStudents(ctx) {
-    const { state, DATA, AVATAR, escapeHtml, setView, mainContent } = ctx;
+    const { state, DATA, AVATAR, escapeHtml, setView, showToast, mainContent } = ctx;
 
     mainContent.innerHTML = `
       <div class="view-header">
         <div>
           <h1>الطلاب المسجلون (نظام 1-on-1) 👥</h1>
-          <p>كل طالب يمتلك مساراً تعليمياً مستقلاً مكوناً من 8 سيشنات وجدول مواعيد وملاحظات خاصة.</p>
+          <p>كل طالب يمتلك مساراً تعليمياً مستقلاً مكوناً من 8 سيشنات، مع عرض بيانات الدخول والفئة.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline" id="stu-refresh-btn">
@@ -473,15 +492,14 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
             </div>`
           : `<div class="card">
               <div class="table-responsive">
-                <table class="inst-table">
+                <table class="inst-table inst-students-table">
                   <thead>
                     <tr>
-                      <th>الطالب</th>
-                      <th>السيشن الحالية</th>
-                      <th>الموعد القادم</th>
-                      <th>المستوى والنقاط</th>
-                      <th>الإنجاز والشارات</th>
-                      <th>إجراءات سريعة</th>
+                      <th>الاسم</th>
+                      <th>الفئة</th>
+                      <th>الإيميل</th>
+                      <th>الرقم السري</th>
+                      <th>إجراءات</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -491,36 +509,53 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
                         const lv = DATA.getExplorerLevelInfo(p.xp);
                         const up = getUpcomingSessionForStudent(p);
                         const currentSess = getCurrentUnlockedSession(p);
+                        const isTeens = (p.ageGroup || r.ageGroup) === 'teens';
+                        const rawPwd = p.studentPassword || r.studentPassword || '';
                         const pendingCount = (p.submittedResponses || []).filter((s) => s.status === 'pending').length;
                         return `
                           <tr>
                             <td>
                               <div class="inst-student-cell">
-                                <div class="inst-mini-avatar">${AVATAR.renderAvatarSVG(p.avatar)}</div>
-                                <div>
-                                  <strong>${escapeHtml(r.name)}</strong>
-                                  <div style="font-size:0.78rem;color:var(--text-muted);" dir="ltr">${escapeHtml(r.email || '')}</div>
+                                <div class="inst-mini-avatar inst-hide-narrow">${AVATAR.renderAvatarSVG(p.avatar)}</div>
+                                <div style="min-width:0;">
+                                  <strong style="display:block;">${escapeHtml(r.name)}</strong>
+                                  <div style="font-size:0.74rem;color:var(--purple);font-weight:800;">
+                                    ⭐ ${p.xp} نجمة • سيشن ${currentSess}/8
+                                  </div>
+                                  <div style="font-size:0.72rem;color:var(--text-muted);">
+                                    ${lv.current.icon} ${p.completedLessons.length}/8 مكتملة${pendingCount > 0 ? ` • 📝 ${pendingCount}` : ''}${up ? ` • 📅 ${escapeHtml(formatArabicDateTime(up.nextSessionAt))}` : ''}
+                                  </div>
                                 </div>
                               </div>
                             </td>
-                            <td><span class="pill pill-blue">سيشن ${currentSess} / 8</span></td>
+                            <td>
+                              <span class="pill ${isTeens ? 'pill-purple' : 'pill-mint'}" style="white-space:nowrap;">
+                                ${isTeens ? '🧑‍💻 الكبار' : '🧒 الصغيرين'}
+                              </span>
+                            </td>
+                            <td>
+                              <div class="inst-email-cell">
+                                <span class="inst-email-text" dir="ltr">${escapeHtml(r.email || '')}</span>
+                                ${
+                                  r.email
+                                    ? `<button type="button" class="inst-icon-mini-btn" data-copy-text="${escapeHtml(r.email)}" data-copy-label="الإيميل" title="نسخ الإيميل">📋</button>`
+                                    : ''
+                                }
+                              </div>
+                            </td>
                             <td>
                               ${
-                                up
-                                  ? `<span class="session-schedule-pill">📅 ${escapeHtml(formatArabicDateTime(up.nextSessionAt))}</span>`
-                                  : `<span style="color:var(--text-muted);font-size:0.84rem;">غير مجدول</span>`
+                                rawPwd
+                                  ? `<div class="inst-pwd-cell">
+                                       <code class="inst-pwd-code" data-pwd-val="${escapeHtml(rawPwd)}" data-pwd-shown="0" dir="ltr">••••••</code>
+                                       <button type="button" class="inst-icon-mini-btn" data-toggle-pwd title="إظهار / إخفاء الرقم السري">👁️</button>
+                                       <button type="button" class="inst-icon-mini-btn" data-copy-text="${escapeHtml(rawPwd)}" data-copy-label="الرقم السري" title="نسخ الرقم السري">📋</button>
+                                     </div>`
+                                  : `<span style="color:var(--text-muted);font-size:0.78rem;">غير محفوظ</span>`
                               }
                             </td>
                             <td>
-                              <strong>${lv.current.icon} ${lv.current.titleAr}</strong>
-                              <div style="font-size:0.82rem;color:var(--purple);font-weight:800;">⭐ ${p.xp} نجمة</div>
-                            </td>
-                            <td>
-                              <div style="font-size:0.85rem;font-weight:700;">🏝️ ${p.completedLessons.length}/8 مكتملة</div>
-                              <div style="font-size:0.8rem;color:var(--text-muted);">🏅 ${p.earnedBadges.length}/8 شارات ${pendingCount > 0 ? `• 📝 ${pendingCount} بانتظار المراجعة` : ''}</div>
-                            </td>
-                            <td>
-                              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                              <div class="inst-actions-stack">
                                 <button type="button" class="btn btn-sm btn-primary" data-manage-student="${escapeHtml(r.id)}">إدارة الطالب</button>
                                 <button type="button" class="btn btn-sm btn-mint" data-quick-xp="${escapeHtml(r.id)}">+50 نجمة</button>
                               </div>
@@ -541,6 +576,37 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
     const emptyAddBtn = document.getElementById('empty-add-student-btn');
     if (emptyAddBtn) emptyAddBtn.addEventListener('click', () => openAddStudentModal(ctx));
     document.getElementById('stu-refresh-btn').addEventListener('click', () => refreshDataset(ctx, true));
+
+    mainContent.querySelectorAll('[data-toggle-pwd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const wrap = btn.closest('.inst-pwd-cell');
+        const codeEl = wrap ? wrap.querySelector('.inst-pwd-code') : null;
+        if (!codeEl) return;
+        const isShown = codeEl.getAttribute('data-pwd-shown') === '1';
+        if (isShown) {
+          codeEl.textContent = '••••••';
+          codeEl.setAttribute('data-pwd-shown', '0');
+        } else {
+          codeEl.textContent = codeEl.getAttribute('data-pwd-val') || '';
+          codeEl.setAttribute('data-pwd-shown', '1');
+        }
+      });
+    });
+
+    mainContent.querySelectorAll('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy-text') || '';
+        const lbl = btn.getAttribute('data-copy-label') || 'النص';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          }
+          showToast(`تم نسخ ${lbl} بنجاح 📋`);
+        } catch (_) {
+          showToast(`تعذر النسخ التلقائي — القيمة: ${text}`, 'warning');
+        }
+      });
+    });
 
     mainContent.querySelectorAll('[data-manage-student]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -580,6 +646,24 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
           <div>
             <h1>إدارة الطالب: ${escapeHtml(member.name)} 🎓</h1>
             <p><span dir="ltr">${escapeHtml(member.email || '')}</span> • ${lv.current.icon} ${lv.current.titleAr} • ⭐ ${prog.xp} نجمة</p>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <span class="pill ${prog.ageGroup === 'teens' ? 'pill-purple' : 'pill-mint'}">
+                الفئة: ${prog.ageGroup === 'teens' ? '🧑‍💻 الكبار' : '🧒 الصغيرين'}
+              </span>
+              <button type="button" class="btn btn-sm btn-outline" id="sd-toggle-age-group">
+                تبديل إلى فئة ${prog.ageGroup === 'teens' ? 'الصغيرين' : 'الكبار'}
+              </button>
+              ${
+                prog.studentPassword
+                  ? `<span class="inst-pwd-cell" style="background:#FFFFFF;border:1px solid var(--border);border-radius:10px;padding:3px 10px;">
+                       <small style="color:var(--text-muted);font-weight:700;">الرقم السري:</small>
+                       <code class="inst-pwd-code" data-pwd-val="${escapeHtml(prog.studentPassword)}" data-pwd-shown="0" dir="ltr">••••••</code>
+                       <button type="button" class="inst-icon-mini-btn" id="sd-toggle-pwd" title="إظهار / إخفاء">👁️</button>
+                       <button type="button" class="inst-icon-mini-btn" id="sd-copy-pwd" title="نسخ الرقم السري">📋</button>
+                     </span>`
+                  : ''
+              }
+            </div>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -724,6 +808,52 @@ window.TAMAYYUZ_INSTRUCTOR = (() => {
     document.getElementById('sd-back-btn').addEventListener('click', () => setView('inst-students'));
     document.getElementById('sd-xp-plus').addEventListener('click', () => adjustStudentXP(ctx, member.id, 50));
     document.getElementById('sd-xp-minus').addEventListener('click', () => adjustStudentXP(ctx, member.id, -50));
+
+    const toggleAgeBtn = document.getElementById('sd-toggle-age-group');
+    if (toggleAgeBtn) {
+      toggleAgeBtn.addEventListener('click', async () => {
+        const nextGroup = prog.ageGroup === 'teens' ? 'kids' : 'teens';
+        try {
+          setGlobalLoading(true, 'جاري تحديث فئة الطالب...');
+          await DB.updateProfileFields(member.id, { age_group: nextGroup });
+          prog.ageGroup = nextGroup;
+          member.ageGroup = nextGroup;
+          showToast(`تم تغيير فئة الطالب "${member.name}" إلى: ${nextGroup === 'teens' ? 'الكبار' : 'الصغيرين'} ✓`);
+          renderApp();
+        } catch (err) {
+          showToast(DB.translateError(err, 'تعذر تحديث فئة الطالب. تأكد من تشغيل ملف SQL أولاً.'), 'error');
+        } finally {
+          setGlobalLoading(false);
+        }
+      });
+    }
+
+    const sdTogglePwdBtn = document.getElementById('sd-toggle-pwd');
+    if (sdTogglePwdBtn) {
+      sdTogglePwdBtn.addEventListener('click', () => {
+        const wrap = sdTogglePwdBtn.closest('.inst-pwd-cell');
+        const codeEl = wrap ? wrap.querySelector('.inst-pwd-code') : null;
+        if (!codeEl) return;
+        const shown = codeEl.getAttribute('data-pwd-shown') === '1';
+        codeEl.textContent = shown ? '••••••' : codeEl.getAttribute('data-pwd-val') || '';
+        codeEl.setAttribute('data-pwd-shown', shown ? '0' : '1');
+      });
+    }
+
+    const sdCopyPwdBtn = document.getElementById('sd-copy-pwd');
+    if (sdCopyPwdBtn) {
+      sdCopyPwdBtn.addEventListener('click', async () => {
+        const pwd = prog.studentPassword || '';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(pwd);
+          }
+          showToast('تم نسخ الرقم السري بنجاح 📋');
+        } catch (_) {
+          showToast(`تعذر النسخ التلقائي — الرقم السري: ${pwd}`, 'warning');
+        }
+      });
+    }
 
     mainContent.querySelectorAll('[data-toggle-badge]').forEach((btn) => {
       btn.addEventListener('click', () => toggleStudentBadge(ctx, member.id, btn.getAttribute('data-toggle-badge')));

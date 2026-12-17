@@ -6,7 +6,7 @@
 window.TAMAYYUZ_LESSON5 = (() => {
   function renderPosterCard(screenObj, escapeHtml) {
     return `
-      <div class="l5-book-image-card" data-l5-zoom-img="${escapeHtml(screenObj.imagePath)}" data-l5-zoom-title="${escapeHtml(screenObj.mainTitle)}" role="button" tabindex="0" title="اضغط لتكبير صفحة الكتاب">
+      <div class="l5-book-image-card" data-l5-zoom-img="${escapeHtml(screenObj.imagePath)}" data-l5-zoom-title="${escapeHtml(screenObj.mainTitle)}" title="اضغط لتكبير صفحة الكتاب">
         <div class="l2-poster-toolbar">
           <span class="pill pill-purple">🎨 صفحة ${screenObj.id} من الكتاب التفاعلي</span>
           <button type="button" class="btn btn-sm btn-outline l5-zoom-btn" data-l5-zoom-btn="${escapeHtml(screenObj.imagePath)}" data-l5-zoom-title="${escapeHtml(screenObj.mainTitle)}">

@@ -285,6 +285,38 @@ window.TAMAYYUZ_LESSON3 = (() => {
     `;
   }
 
+  function renderPosterCard(screenObj, escapeHtml) {
+    if (!screenObj || !screenObj.imagePath) return '';
+    return `
+      <div class="l3-book-image-card">
+        <div class="l2-poster-toolbar">
+          <span class="pill pill-purple">
+            <i data-lucide="bot"></i>
+            <span>🤖 صفحة ${screenObj.id} من 4 — الكتاب التفاعلي</span>
+          </span>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline l3-zoom-btn"
+            data-l3-zoom-btn="${escapeHtml(screenObj.imagePath)}"
+            data-l3-zoom-title="${escapeHtml(screenObj.mainTitle)}"
+          >
+            <i data-lucide="zoom-in"></i>
+            <span>تكبير الصفحة</span>
+          </button>
+        </div>
+        <img
+          src="${escapeHtml(screenObj.imagePath)}"
+          alt="${escapeHtml(screenObj.imageAlt || screenObj.mainTitle)}"
+          class="l3-book-poster-img"
+          data-l3-zoom-img="${escapeHtml(screenObj.imagePath)}"
+          data-l3-zoom-title="${escapeHtml(screenObj.mainTitle)}"
+          title="اضغط لتكبير صفحة الكتاب"
+          loading="eager"
+        />
+      </div>
+    `;
+  }
+
   function renderFooterBar(screen) {
     return `
       <div class="l3-poster-footer">
@@ -367,14 +399,18 @@ window.TAMAYYUZ_LESSON3 = (() => {
       renderApp,
       bindBookTabEvents,
       setView,
+      openModal,
+      closeModal,
       launchConfetti
     } = ctx;
 
     const screens = lesson.book.screens;
     const screenNum = Math.min(4, Math.max(1, uiState.l3Screen || 1));
     const currentScreen = screens[screenNum - 1];
+    const progressPct = Math.round((screenNum / 4) * 100);
+    const localChefKey = `tamayyuz_l3_chef_${state && state.currentUser && state.currentUser.id ? state.currentUser.id : 'guest'}`;
 
-    // Hydrate Lesson 3 Smart Chef Home Mission from submissions if draft is empty
+    // Hydrate Lesson 3 Smart Chef Home Mission from submissions or localStorage if draft is empty
     const savedHomeSub = (progress.submittedResponses || []).find(
       (s) => s.lessonId === 3 && s.level === 0 && s.type === 'home_mission'
     );
@@ -387,6 +423,19 @@ window.TAMAYYUZ_LESSON3 = (() => {
           uiState.l3HomeMissionDraft[idx] = { prompt: m[1].trim(), dish: m[2].trim() };
         }
       });
+    } else if (uiState.l3HomeMissionDraft.every((d) => !d.prompt && !d.dish)) {
+      try {
+        const rawDraft = window.localStorage.getItem(localChefKey);
+        const parsed = rawDraft ? JSON.parse(rawDraft) : null;
+        if (Array.isArray(parsed) && parsed.length === 3) {
+          uiState.l3HomeMissionDraft = parsed.map((r) => ({
+            prompt: String((r && r.prompt) || ''),
+            dish: String((r && r.dish) || '')
+          }));
+        }
+      } catch (_) {
+        // Ignore storage errors
+      }
     }
 
     const screenTabsHtml = screens
@@ -412,6 +461,8 @@ window.TAMAYYUZ_LESSON3 = (() => {
           </div>
         </div>
 
+        ${renderPosterCard(currentScreen, escapeHtml)}
+
         <div class="ipo-intro-banner">${currentScreen.intro}</div>
 
         <div class="l3-compare-grid">
@@ -433,14 +484,14 @@ window.TAMAYYUZ_LESSON3 = (() => {
         <!-- Sandwich Interactive Challenge -->
         <div class="class-question-box l3-challenge-box" style="flex-direction:column;align-items:stretch;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-            <strong style="font-size:1rem;color:var(--navy);">🥪 ${ch.heading}: ${ch.prompt}</strong>
+            <strong style="font-size:1rem;color:var(--navy);">🎯 💬 ${ch.heading}: ${ch.prompt}</strong>
             <button type="button" class="btn btn-sm btn-primary" id="l3-sandwich-toggle-btn">
-              ${uiState.l3SandwichOpen ? 'إخفاء الأسئلة المحتملة' : 'اكتشف الأسئلة المحتملة'}
+              ${uiState.l3SandwichOpen ? 'إخفاء الأمثلة' : 'اعرض أمثلة لأسئلة'}
             </button>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
             <input type="text" id="l3-sandwich-input" class="discovery-input" style="flex:1;min-width:220px;" placeholder="${escapeHtml(ch.placeholder)}" value="${escapeHtml(uiState.l3SandwichDraft || '')}" />
-            <button type="button" class="btn btn-sm btn-mint" id="l3-sandwich-check-btn">أرسل إجابتك</button>
+            <button type="button" class="btn btn-sm btn-mint" id="l3-sandwich-check-btn">أرسل إجابتي</button>
           </div>
           ${
             uiState.l3SandwichOpen
@@ -464,6 +515,8 @@ window.TAMAYYUZ_LESSON3 = (() => {
           </div>
           ${svgChefRobotMascot()}
         </div>
+
+        ${renderPosterCard(currentScreen, escapeHtml)}
 
         <div class="ipo-intro-banner">${currentScreen.intro}</div>
 
@@ -493,7 +546,7 @@ window.TAMAYYUZ_LESSON3 = (() => {
 
         <!-- Interactive Quick Challenge: Planets Quiz Prompt -->
         <div class="l3-planets-challenge">
-          <div class="l3-planets-badge">${qc.heading}</div>
+          <div class="l3-planets-badge">🎯 ${qc.heading}</div>
           <p style="font-weight:800;color:var(--navy);margin-bottom:8px;">${qc.intro}</p>
           <div class="l3-parts-pills">
             ${qc.parts.map((pt) => `<div class="l3-part-row"><strong>${pt.label}</strong> <span>${pt.value}</span></div>`).join('')}
@@ -503,9 +556,19 @@ window.TAMAYYUZ_LESSON3 = (() => {
             <span style="font-weight:900;color:#92400E;">✏️ أنا هكتب للروبوت:</span>
             <input type="text" id="l3-planet-prompt-input" class="discovery-input" style="flex:1;min-width:240px;" placeholder="${escapeHtml(qc.placeholder)}" value="${escapeHtml(uiState.l3PlanetDraft || '')}" />
             <button type="button" class="btn btn-sm btn-primary" id="l3-planet-verify-btn">
-              <span>${isPlanetSolved ? 'تم التحقق ✓' : `تحقق (+${qc.xp} نجمة)`}</span>
+              <span>${isPlanetSolved ? 'تم الحفظ والاختبار ✓' : `احفظ الأمر / اختبر أمري (+${qc.xp} نجمة)`}</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline" id="l3-planet-hint-btn">
+              <span>${uiState.l3PlanetHintOpen ? 'إخفاء التلميح' : 'أظهر تلميحاً 💡'}</span>
             </button>
           </div>
+          ${
+            uiState.l3PlanetHintOpen && qc.hint
+              ? `<div style="margin-top:8px;background:#FFFBEB;border:1.5px solid #FDE047;color:#854D0E;padding:10px 14px;border-radius:12px;font-weight:700;">
+                   ${qc.hint}
+                 </div>`
+              : ''
+          }
           ${
             uiState.l3PlanetFeedback
               ? `<div class="daily-feedback" style="background:${uiState.l3PlanetFeedback.ok ? 'var(--mint-soft)' : 'var(--danger-soft)'};color:${uiState.l3PlanetFeedback.ok ? '#065F46' : '#991B1B'};margin-top:10px;">
@@ -527,6 +590,8 @@ window.TAMAYYUZ_LESSON3 = (() => {
           <div class="l1-poster-title">${currentScreen.mainTitle}</div><br>
           <span class="l1-pill-subtitle">${currentScreen.subtitle}</span>
         </div>
+
+        ${renderPosterCard(currentScreen, escapeHtml)}
 
         <div class="ipo-intro-banner">${currentScreen.intro}</div>
 
@@ -559,21 +624,32 @@ window.TAMAYYUZ_LESSON3 = (() => {
           <span>${currentScreen.secretTip}</span>
         </div>
 
-        <!-- Class Question -->
-        <div class="class-question-box">
-          <div style="flex:1;">
-            <strong style="display:block;font-size:1rem;color:var(--navy);margin-bottom:4px;">💬 ${currentScreen.classQuestion}</strong>
-            ${
-              uiState.l3ClassQuestionOpen
-                ? `<div style="margin-top:8px;background:#FFFFFF;padding:10px 14px;border-radius:12px;border:1px solid #7DD3FC;color:#0369A1;font-weight:700;">
-                     ✨ ${currentScreen.classQuestionReveal}
-                   </div>`
-                : ''
-            }
+        <!-- Class Question with Short Answer Input -->
+        <div class="class-question-box" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <strong style="font-size:1rem;color:var(--navy);">💬 ${currentScreen.classQuestion}</strong>
+            <button type="button" class="btn btn-sm btn-outline" id="l3-class-q-btn">
+              ${uiState.l3ClassQuestionOpen ? 'إخفاء الإجابة النموذجية' : 'أظهر الإجابة النموذجية 💡'}
+            </button>
           </div>
-          <button type="button" class="btn btn-sm btn-primary" id="l3-class-q-btn">
-            ${uiState.l3ClassQuestionOpen ? 'إخفاء الإجابة' : 'اكتشف الإجابة'}
-          </button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <input type="text" id="l3-p3-think-input" class="discovery-input" style="flex:1;min-width:220px;" placeholder="اكتب توقعك هنا (مثلاً: سيشرحها لي بكلمات أسهل)..." value="${escapeHtml(uiState.l3P3AnswerDraft || '')}" />
+            <button type="button" class="btn btn-sm btn-primary" id="l3-p3-verify-btn">تحقق من الفكرة</button>
+          </div>
+          ${
+            uiState.l3P3AnswerFeedback
+              ? `<div style="margin-top:8px;background:${uiState.l3P3AnswerFeedback.ok ? '#ECFDF5' : '#FEF3C7'};padding:10px 14px;border-radius:12px;border:1px solid ${uiState.l3P3AnswerFeedback.ok ? '#6EE7B7' : '#FDE047'};color:${uiState.l3P3AnswerFeedback.ok ? '#065F46' : '#92400E'};font-weight:800;">
+                   ${uiState.l3P3AnswerFeedback.message}
+                 </div>`
+              : ''
+          }
+          ${
+            uiState.l3ClassQuestionOpen
+              ? `<div style="margin-top:8px;background:#FFFFFF;padding:10px 14px;border-radius:12px;border:1px solid #7DD3FC;color:#0369A1;font-weight:700;">
+                   ✨ ${currentScreen.classQuestionReveal}
+                 </div>`
+              : ''
+          }
         </div>
 
         ${renderFooterBar(currentScreen)}
@@ -585,6 +661,8 @@ window.TAMAYYUZ_LESSON3 = (() => {
       const selectedScenarioKey = uiState.l3LabScenario || 'story';
       const activeScenario = PROMPT_LAB_SCENARIOS[selectedScenarioKey] || PROMPT_LAB_SCENARIOS.story;
       const labStage = uiState.l3LabStage || 'lazy';
+      const compareMode = Boolean(uiState.l3LabCompareMode);
+      const hasBadge3 = (progress.earnedBadges || []).includes('badge-3');
 
       screenContentHtml = `
         <div class="l3-header-with-mascot">
@@ -595,15 +673,22 @@ window.TAMAYYUZ_LESSON3 = (() => {
           </div>
         </div>
 
+        ${renderPosterCard(currentScreen, escapeHtml)}
+
         <!-- Section 1: Class Lab -->
         <div class="l3-lab-section">
-          <div class="l3-section-ribbon">⚙️ ${lab.heading} ⚙️</div>
+          <div class="l3-section-ribbon">🤖 ${lab.heading} 🎯</div>
           <div class="l3-lab-grid">
             <div>
               <p style="font-weight:800;color:var(--navy);margin-bottom:8px;">${lab.intro}</p>
               <ol class="l3-lab-steps">
                 ${lab.steps.map((s) => `<li>${s}</li>`).join('')}
               </ol>
+              <div style="margin-top:12px;">
+                <button type="button" class="btn btn-primary" id="l3-open-lab-btn">
+                  <span>افتح مختبر الأوامر الذكية 🚀</span>
+                </button>
+              </div>
             </div>
             <div style="text-align:center;">
               ${svgLabComparisonLaptop()}
@@ -611,7 +696,7 @@ window.TAMAYYUZ_LESSON3 = (() => {
           </div>
 
           <!-- Interactive Smart Prompt Simulator -->
-          <div class="l3-sim-box">
+          <div class="l3-sim-box" id="l3-prompt-sim-box">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
               <strong>🧪 جرّب بنفسك الفرق بين الأمر الكسلان والأمر الذكي:</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -628,27 +713,47 @@ window.TAMAYYUZ_LESSON3 = (() => {
             </div>
 
             <div class="l3-sim-toggle-row">
-              <button type="button" class="btn btn-sm ${labStage === 'lazy' ? 'btn-yellow' : 'btn-outline'}" id="l3-sim-lazy-btn">
+              <button type="button" class="btn btn-sm ${!compareMode && labStage === 'lazy' ? 'btn-yellow' : 'btn-outline'}" id="l3-sim-lazy-btn">
                 1. جرّب الأمر الكسلان 😴
               </button>
-              <button type="button" class="btn btn-sm ${labStage === 'smart' ? 'btn-mint' : 'btn-outline'}" id="l3-sim-smart-btn">
+              <button type="button" class="btn btn-sm ${!compareMode && labStage === 'smart' ? 'btn-mint' : 'btn-outline'}" id="l3-sim-smart-btn">
                 2. جرّب الخلطة السحرية (الدور + المهمة + التفاصيل) ✨
+              </button>
+              <button type="button" class="btn btn-sm ${compareMode ? 'btn-primary' : 'btn-outline'}" id="l3-sim-compare-btn">
+                ⚖️ مقارنة النتيجة
               </button>
             </div>
 
-            <div class="l3-sim-result ${labStage}">
-              ${
-                labStage === 'lazy'
-                  ? `<div><strong>الأمر الكسلان:</strong> "${activeScenario.lazyPrompt}"</div>
-                     <div class="l3-sim-ai-reply">🤖 <strong>رد الروبوت:</strong> ${activeScenario.lazyResult}</div>`
-                  : `<div style="display:grid;gap:4px;">
-                       <div><strong>🎭 الدور:</strong> ${activeScenario.defaultRole}</div>
-                       <div><strong>🎯 المهمة:</strong> ${activeScenario.defaultTask}</div>
-                       <div><strong>🔍 التفاصيل:</strong> ${activeScenario.defaultContext}</div>
+            ${
+              compareMode
+                ? `<div class="l3-sim-compare-grid">
+                     <div class="l3-sim-result lazy">
+                       <div><strong>😴 الأمر الكسلان:</strong> "${activeScenario.lazyPrompt}"</div>
+                       <div class="l3-sim-ai-reply">🤖 <strong>رد الروبوت:</strong> ${activeScenario.lazyResult}</div>
                      </div>
-                     <div class="l3-sim-ai-reply smart">🤖 <strong>رد الروبوت المبهر:</strong> ${activeScenario.smartResult}</div>`
-              }
-            </div>
+                     <div class="l3-sim-result smart">
+                       <div style="display:grid;gap:4px;">
+                         <div><strong>🎭 الدور:</strong> ${activeScenario.defaultRole}</div>
+                         <div><strong>🎯 المهمة:</strong> ${activeScenario.defaultTask}</div>
+                         <div><strong>🔍 التفاصيل:</strong> ${activeScenario.defaultContext}</div>
+                       </div>
+                       <div class="l3-sim-ai-reply smart">🤖 <strong>رد الروبوت المبهر:</strong> ${activeScenario.smartResult}</div>
+                     </div>
+                   </div>`
+                : `<div class="l3-sim-result ${labStage}">
+                     ${
+                       labStage === 'lazy'
+                         ? `<div><strong>الأمر الكسلان:</strong> "${activeScenario.lazyPrompt}"</div>
+                            <div class="l3-sim-ai-reply">🤖 <strong>رد الروبوت:</strong> ${activeScenario.lazyResult}</div>`
+                         : `<div style="display:grid;gap:4px;">
+                              <div><strong>🎭 الدور:</strong> ${activeScenario.defaultRole}</div>
+                              <div><strong>🎯 المهمة:</strong> ${activeScenario.defaultTask}</div>
+                              <div><strong>🔍 التفاصيل:</strong> ${activeScenario.defaultContext}</div>
+                            </div>
+                            <div class="l3-sim-ai-reply smart">🤖 <strong>رد الروبوت المبهر:</strong> ${activeScenario.smartResult}</div>`
+                     }
+                   </div>`
+            }
           </div>
         </div>
 
@@ -697,7 +802,7 @@ window.TAMAYYUZ_LESSON3 = (() => {
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="l3-save-home-btn">
               <i data-lucide="save"></i>
-              <span>${isHomeSaved ? 'تحديث مهمة الشيف الذكي' : 'حفظ مهمة الشيف الذكي'}</span>
+              <span>${isHomeSaved ? 'تحديث مهمتي المنزلية ✓' : 'احفظ مهمتي المنزلية'}</span>
             </button>
             ${
               !isInstructor && isHomeSaved
@@ -708,6 +813,13 @@ window.TAMAYYUZ_LESSON3 = (() => {
                 : ''
             }
           </div>
+        </div>
+
+        <!-- Claim Lesson Badge CTA -->
+        <div class="l5-final-cta-wrap">
+          <button type="button" class="btn btn-yellow btn-lg l5-final-cta-btn" id="l3-claim-badge-btn">
+            <span>${hasBadge3 ? '🏅 تم استلام وسام الحصة: مهندس الأوامر الصغير! ✓' : '🏅 استلم وسام الحصة: مهندس الأوامر الصغير!'}</span>
+          </button>
         </div>
 
         ${renderFooterBar(currentScreen)}
@@ -750,6 +862,18 @@ window.TAMAYYUZ_LESSON3 = (() => {
 
       <div class="l1-interactive-shell">
         <div class="l1-screen-tabs">${screenTabsHtml}</div>
+
+        <!-- Visual Page Progress Indicator -->
+        <div class="l5-progress-bar-wrap">
+          <div class="l5-progress-meta">
+            <span>تقدمك في الدرس الثالث: ${lesson.titleAr}</span>
+            <strong>صفحة ${screenNum} من 4 (${progressPct}%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${progressPct}%;"></div>
+          </div>
+        </div>
+
         <div class="l1-page-card">
           ${screenContentHtml}
         </div>
@@ -825,6 +949,38 @@ window.TAMAYYUZ_LESSON3 = (() => {
       });
     }
 
+    // Lightbox / Fullscreen Zoom Modal
+    const openZoomModal = (src, title) => {
+      if (typeof openModal !== 'function') return;
+      openModal(
+        `
+          <div style="text-align:center;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+              <strong style="font-size:1.05rem;color:var(--navy);">${escapeHtml(title || 'صفحة من الكتاب التفاعلي')}</strong>
+              <button type="button" class="btn btn-sm btn-outline" id="modal-close-btn">إغلاق ✕</button>
+            </div>
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(title || '')}" style="width:100%;max-height:84vh;object-fit:contain;border-radius:16px;border:1.5px solid var(--border);background:#F8FAFC;" />
+          </div>
+        `,
+        true
+      );
+      const closeBtn = document.getElementById('modal-close-btn');
+      if (closeBtn && typeof closeModal === 'function') closeBtn.addEventListener('click', closeModal);
+    };
+
+    mainContent.querySelectorAll('[data-l3-zoom-img]').forEach((imgEl) => {
+      imgEl.addEventListener('click', () => {
+        openZoomModal(imgEl.getAttribute('data-l3-zoom-img'), imgEl.getAttribute('data-l3-zoom-title'));
+      });
+    });
+
+    mainContent.querySelectorAll('[data-l3-zoom-btn]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openZoomModal(btn.getAttribute('data-l3-zoom-btn'), btn.getAttribute('data-l3-zoom-title'));
+      });
+    });
+
     if (screenNum === 1) {
       const sInp = document.getElementById('l3-sandwich-input');
       if (sInp) {
@@ -858,6 +1014,13 @@ window.TAMAYYUZ_LESSON3 = (() => {
       if (pInp) {
         pInp.addEventListener('input', (e) => {
           uiState.l3PlanetDraft = e.target.value;
+        });
+      }
+      const pHintBtn = document.getElementById('l3-planet-hint-btn');
+      if (pHintBtn) {
+        pHintBtn.addEventListener('click', () => {
+          uiState.l3PlanetHintOpen = !uiState.l3PlanetHintOpen;
+          renderApp();
         });
       }
       const pVerify = document.getElementById('l3-planet-verify-btn');
@@ -915,6 +1078,32 @@ window.TAMAYYUZ_LESSON3 = (() => {
     }
 
     if (screenNum === 3) {
+      const p3Inp = document.getElementById('l3-p3-think-input');
+      if (p3Inp) {
+        p3Inp.addEventListener('input', (e) => {
+          uiState.l3P3AnswerDraft = e.target.value;
+        });
+      }
+      const p3Verify = document.getElementById('l3-p3-verify-btn');
+      if (p3Verify) {
+        p3Verify.addEventListener('click', () => {
+          const val = (uiState.l3P3AnswerDraft || '').trim();
+          if (val.length < 4) {
+            uiState.l3P3AnswerFeedback = {
+              ok: false,
+              message: 'اكتب توقعك أولاً بكلمات بسيطة ثم اضغط «تحقق من الفكرة».'
+            };
+          } else {
+            uiState.l3ClassQuestionOpen = true;
+            uiState.l3P3AnswerFeedback = {
+              ok: true,
+              message: '🎉 فكرة ممتازة! فعلاً الذكاء الاصطناعي هيبسّط الشرح فوراً في نفس المحادثة.'
+            };
+            showToast('تفكير رائع يا بطل! ✨');
+          }
+          renderApp();
+        });
+      }
       const qBtn = document.getElementById('l3-class-q-btn');
       if (qBtn) {
         qBtn.addEventListener('click', () => {
@@ -925,6 +1114,18 @@ window.TAMAYYUZ_LESSON3 = (() => {
     }
 
     if (screenNum === 4) {
+      const openLabBtn = document.getElementById('l3-open-lab-btn');
+      if (openLabBtn) {
+        openLabBtn.addEventListener('click', () => {
+          uiState.l3LabCompareMode = true;
+          renderApp();
+          setTimeout(() => {
+            const box = document.getElementById('l3-prompt-sim-box');
+            if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 40);
+        });
+      }
+
       mainContent.querySelectorAll('[data-l3-topic]').forEach((btn) => {
         btn.addEventListener('click', () => {
           uiState.l3LabScenario = btn.dataset.l3Topic;
@@ -935,6 +1136,7 @@ window.TAMAYYUZ_LESSON3 = (() => {
       const lazyBtn = document.getElementById('l3-sim-lazy-btn');
       if (lazyBtn) {
         lazyBtn.addEventListener('click', () => {
+          uiState.l3LabCompareMode = false;
           uiState.l3LabStage = 'lazy';
           renderApp();
         });
@@ -942,7 +1144,15 @@ window.TAMAYYUZ_LESSON3 = (() => {
       const smartBtn = document.getElementById('l3-sim-smart-btn');
       if (smartBtn) {
         smartBtn.addEventListener('click', () => {
+          uiState.l3LabCompareMode = false;
           uiState.l3LabStage = 'smart';
+          renderApp();
+        });
+      }
+      const compareBtn = document.getElementById('l3-sim-compare-btn');
+      if (compareBtn) {
+        compareBtn.addEventListener('click', () => {
+          uiState.l3LabCompareMode = !uiState.l3LabCompareMode;
           renderApp();
         });
       }
@@ -953,6 +1163,11 @@ window.TAMAYYUZ_LESSON3 = (() => {
           const f = e.target.dataset.l3Field;
           if (!uiState.l3HomeMissionDraft[r]) uiState.l3HomeMissionDraft[r] = { prompt: '', dish: '' };
           uiState.l3HomeMissionDraft[r][f] = e.target.value;
+          try {
+            window.localStorage.setItem(localChefKey, JSON.stringify(uiState.l3HomeMissionDraft));
+          } catch (_) {
+            // Ignore storage errors
+          }
         });
       });
 
@@ -967,6 +1182,12 @@ window.TAMAYYUZ_LESSON3 = (() => {
           if (incomplete) {
             showToast('اكتب الأمر واسم الأكلة أو العصير المقترح في الصفوف الثلاثة قبل الحفظ!', 'error');
             return;
+          }
+
+          try {
+            window.localStorage.setItem(localChefKey, JSON.stringify(rows));
+          } catch (_) {
+            // Ignore storage errors
           }
 
           const firstSave = !savedHomeSub;
@@ -997,7 +1218,7 @@ window.TAMAYYUZ_LESSON3 = (() => {
               showToast(
                 firstSave
                   ? `عاش يا شيف! تم حفظ المهمة وكسبت +${rewardStars} نجمة ⭐`
-                  : 'تم تحديث مهمة الشيف الذكي بنجاح!'
+                  : 'تم تحديث مهمتي المنزلية بنجاح!'
               );
             } catch (err) {
               showToast(DB.translateError(err, 'تعذر حفظ مهمة البيت.'), 'error');
@@ -1006,7 +1227,7 @@ window.TAMAYYUZ_LESSON3 = (() => {
               setGlobalLoading(false);
             }
           } else {
-            showToast('معاينة المدرب لمهمة الشيف الذكي تمت بنجاح');
+            showToast('معاينة المدرب لمهمة الشيف الذكي تمت بنجاح (محفوظة محلياً)');
           }
 
           renderApp();
@@ -1018,6 +1239,103 @@ window.TAMAYYUZ_LESSON3 = (() => {
         afterSaveBtn.addEventListener('click', () => {
           const nextLv = Math.min(lesson.missions.length, (progress.completedMissions[3] || []).length + 1);
           setView('missions', { missionLessonId: 3, missionLevel: nextLv });
+        });
+      }
+
+      const claimBadgeBtn = document.getElementById('l3-claim-badge-btn');
+      if (claimBadgeBtn) {
+        claimBadgeBtn.addEventListener('click', async () => {
+          if (isInstructor) {
+            launchConfetti();
+            if (typeof openModal === 'function') {
+              openModal(`
+                <div style="text-align:center;">
+                  <div style="font-size:3.5rem;margin-bottom:8px;">🪄🏅</div>
+                  <span class="pill pill-purple" style="margin-bottom:8px;">${currentScreen.islandName}</span>
+                  <h2 style="font-size:1.45rem;font-weight:900;margin-bottom:6px;">معاينة وسام: ${currentScreen.badgeName}</h2>
+                  <p style="color:var(--text-muted);margin-bottom:16px;">
+                    عند إتمام الطالب مهام الدرس الثالث بنجاح والضغط على زر الوسام، يحصل على وسام <strong>مهندس الأوامر الصغير!</strong> وتُفتح له <strong>الجزيرة الرابعة</strong>!
+                  </p>
+                  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary" id="l3-modal-go-inst-lessons">إدارة السيشن 3 للطلاب</button>
+                    <button type="button" class="btn btn-outline" id="modal-close-btn">متابعة</button>
+                  </div>
+                </div>
+              `);
+              const cBtn = document.getElementById('modal-close-btn');
+              if (cBtn && typeof closeModal === 'function') cBtn.addEventListener('click', closeModal);
+              const gBtn = document.getElementById('l3-modal-go-inst-lessons');
+              if (gBtn) {
+                gBtn.addEventListener('click', () => {
+                  if (typeof closeModal === 'function') closeModal();
+                  state.instructorSettings.zoomTeachingMode = false;
+                  setView('inst-lessons');
+                });
+              }
+            }
+            return;
+          }
+
+          if (!DATA.isLessonUnlocked(3, progress)) {
+            showToast('الدرس الثالث مقفل حالياً — ستُفتح لك المهام والوسام فور فتح السيشن 3 من مدربك 🌟', 'warning');
+            return;
+          }
+
+          const doneLevels = (progress.completedMissions && progress.completedMissions[3]) || [];
+          const allMissionsDone = lesson.missions.every((m) => doneLevels.includes(m.level));
+          if (!allMissionsDone) {
+            const nextLv = Math.min(lesson.missions.length, doneLevels.length + 1);
+            showToast('أكمل مهام الدرس الثالث في قسم «مهامي» لاستلام وسام مهندس الأوامر الصغير وفتح الجزيرة الرابعة! 🚀');
+            setView('missions', { missionLessonId: 3, missionLevel: nextLv });
+            return;
+          }
+
+          const nextBadges = Array.isArray(progress.earnedBadges) ? [...progress.earnedBadges] : [];
+          if (!nextBadges.includes('badge-3')) nextBadges.push('badge-3');
+          const sess4Row = (progress.sessionsByNum && progress.sessionsByNum[4]) || {};
+
+          try {
+            setGlobalLoading(true, 'جاري تسليم الوسام وفتح الجزيرة الرابعة...');
+            if (sess4Row.status === 'locked' || !sess4Row.status) {
+              await DB.updateStudentSession(state.currentUser.id, 4, { status: 'unlocked' });
+            }
+            await DB.updateProfileFields(state.currentUser.id, { earned_badges: nextBadges });
+            const freshBundle = await DB.fetchStudentBundle(state.currentUser.id);
+            state.students[state.currentUser.id] = freshBundle;
+          } catch (err) {
+            showToast(DB.translateError(err, 'تعذر تفعيل الوسام والجزيرة الرابعة.'), 'error');
+            return;
+          } finally {
+            setGlobalLoading(false);
+          }
+
+          launchConfetti();
+          if (typeof openModal === 'function') {
+            openModal(`
+              <div style="text-align:center;">
+                <div style="font-size:3.5rem;margin-bottom:8px;">🪄🏅</div>
+                <span class="pill pill-mint" style="margin-bottom:10px;">أتممت جزيرة الأوامر الذكية!</span>
+                <h2 style="font-size:1.5rem;font-weight:900;margin-bottom:6px;">مبروك يا مهندس الأوامر الصغير! 🎉</h2>
+                <p style="color:var(--text-muted);margin-bottom:18px;">
+                  حصلت على وسام الحصة وتم فتح <strong>الجزيرة الرابعة (هل نصدق كل اللي بيقوله الذكاء الاصطناعي؟)</strong> على خريطة المغامرة!
+                </p>
+                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" id="l3-go-island4-btn">انطلق للجزيرة الرابعة 🕵️</button>
+                  <button type="button" class="btn btn-outline" id="modal-close-btn">متابعة</button>
+                </div>
+              </div>
+            `);
+            const cBtn = document.getElementById('modal-close-btn');
+            if (cBtn) cBtn.addEventListener('click', () => { closeModal(); renderApp(); });
+            const g4Btn = document.getElementById('l3-go-island4-btn');
+            if (g4Btn) {
+              g4Btn.addEventListener('click', () => {
+                closeModal();
+                state.activeBookLessonId = 4;
+                setView('map');
+              });
+            }
+          }
         });
       }
     }
