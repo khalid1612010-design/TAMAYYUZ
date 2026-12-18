@@ -70,6 +70,12 @@ window.TAMAYYUZ_DB = (() => {
     return data.session || null;
   }
 
+  function resolveAgeGroup(profile) {
+    if (!profile) return 'kids';
+    if (profile.age_group === 'teens' || profile.learning_track === 'older') return 'teens';
+    return 'kids';
+  }
+
   // Convert DB rows (profile + student_sessions + submissions) into normalized Student Progress object
   function mapStudentBundle(profile, sessionsRows, submissionsRows) {
     const sessionsByNum = {};
@@ -116,7 +122,7 @@ window.TAMAYYUZ_DB = (() => {
       fullName: profile.full_name,
       email: profile.email,
       role: profile.role,
-      ageGroup: profile.age_group === 'teens' ? 'teens' : 'kids',
+      ageGroup: resolveAgeGroup(profile),
       studentPassword: profile.student_password || '',
       xp: Number(profile.xp || 0),
       currentLevel: Number(profile.current_level || 1),
@@ -281,7 +287,7 @@ window.TAMAYYUZ_DB = (() => {
         id: prof.id,
         name: prof.full_name,
         email: prof.email,
-        ageGroup: prof.age_group === 'teens' ? 'teens' : 'kids',
+        ageGroup: resolveAgeGroup(prof),
         studentPassword: prof.student_password || '',
         createdAt: prof.created_at
       };
@@ -300,14 +306,39 @@ window.TAMAYYUZ_DB = (() => {
       p_next_session_at: nextSessionAt || null,
       p_age_group: cleanGroup
     });
-    if (error) {
-      const msg = (error.message || '').toLowerCase();
-      if (msg.includes('p_age_group') || msg.includes('pgrst202') || msg.includes('could not find the function')) {
-        throw new Error('يرجى تشغيل ملف supabase_migration_age_group_password.sql داخل Supabase SQL Editor أولاً لتفعيل فئة الطالب والرقم السري.');
+    if (!error) return data;
+
+    const msg = (error.message || '').toLowerCase();
+    const hint = (error.hint || '').toLowerCase();
+    const isOldSignature =
+      msg.includes('p_learning_track') ||
+      hint.includes('p_learning_track') ||
+      error.code === 'PGRST202' ||
+      msg.includes('could not find the function');
+
+    if (isOldSignature) {
+      const legacyTrack = cleanGroup === 'teens' ? 'older' : 'younger';
+      const { data: legacyData, error: legacyErr } = await sb.rpc('admin_create_student', {
+        p_full_name: fullName,
+        p_email: email,
+        p_password: password,
+        p_next_session_at: nextSessionAt || null,
+        p_learning_track: legacyTrack
+      });
+      if (!legacyErr && legacyData && legacyData.id) {
+        try {
+          await sb.from('profiles').update({ age_group: cleanGroup }).eq('id', legacyData.id);
+        } catch (_) {
+          // Non-fatal fallback
+        }
+        return legacyData;
       }
-      throw new Error(translateError(error, 'تعذّر إنشاء حساب الطالب.'));
+      if (legacyErr) {
+        throw new Error(translateError(legacyErr, 'تعذّر إنشاء حساب الطالب.'));
+      }
     }
-    return data;
+
+    throw new Error(translateError(error, 'تعذّر إنشاء حساب الطالب.'));
   }
 
   async function adminReviewSubmission(submissionId, studentId, { status, adminFeedback, awardBonusXP }) {
