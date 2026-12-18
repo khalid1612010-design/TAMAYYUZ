@@ -103,6 +103,19 @@
     l6QuizSelected: {},
     l6QuizSolved: {},
     l6QuizFeedback: {},
+    l7Screen: 1,
+    l7Understood: {},
+    l7PrivacyClassify: {},
+    l7ThinkLoaded: false,
+    l7ThinkDraft: '',
+    l7ThinkSaved: false,
+    l7SafetyChecklist: {},
+    l7ScenarioSelected: {},
+    l7ScenarioSolved: {},
+    l7ScenarioFeedback: {},
+    l7HomeSafetyChecks: null,
+    l8Screen: 1,
+    l8State: null,
     selectedBookAnswer: null,
     bookCheckFeedback: null,
     missionSelectedOption: null,
@@ -2679,6 +2692,56 @@
       });
       return;
     }
+    if (lesson.id === 7 && lesson.book.mode === 'interactive_4screens' && window.TAMAYYUZ_LESSON7) {
+      window.TAMAYYUZ_LESSON7.render({
+        lesson,
+        progress,
+        isInstructor,
+        zoomActive,
+        tabsHtml,
+        state,
+        uiState,
+        DATA,
+        DB,
+        mainContent,
+        escapeHtml,
+        showToast,
+        setGlobalLoading,
+        saveShortSubmissionToDB,
+        renderApp,
+        bindBookTabEvents,
+        setView,
+        openModal,
+        closeModal,
+        launchConfetti
+      });
+      return;
+    }
+    if (lesson.id === 8 && lesson.book.mode === 'interactive_4screens' && window.TAMAYYUZ_LESSON8) {
+      window.TAMAYYUZ_LESSON8.render({
+        lesson,
+        progress,
+        isInstructor,
+        zoomActive,
+        tabsHtml,
+        state,
+        uiState,
+        DATA,
+        DB,
+        mainContent,
+        escapeHtml,
+        showToast,
+        setGlobalLoading,
+        saveShortSubmissionToDB,
+        renderApp,
+        bindBookTabEvents,
+        setView,
+        openModal,
+        closeModal,
+        launchConfetti
+      });
+      return;
+    }
 
     const kc = lesson.book.knowledgeCheck;
     const isKcSolved = progress.completedKnowledgeChecks.includes(lesson.id);
@@ -3002,6 +3065,12 @@
           const sess7Row = (progress.sessionsByNum && progress.sessionsByNum[7]) || {};
           if (sess7Row.status === 'locked' || !sess7Row.status) {
             await DB.updateStudentSession(state.currentUser.id, 7, { status: 'unlocked' });
+          }
+        }
+        if (allLevelsDone && lesson.id === 7) {
+          const sess8Row = (progress.sessionsByNum && progress.sessionsByNum[8]) || {};
+          if (sess8Row.status === 'locked' || !sess8Row.status) {
+            await DB.updateStudentSession(state.currentUser.id, 8, { status: 'unlocked' });
           }
         }
         await DB.updateProfileFields(state.currentUser.id, profilePatch);
