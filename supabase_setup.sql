@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   full_name text NOT NULL,
   email text NOT NULL UNIQUE,
   role text NOT NULL DEFAULT 'student' CHECK (role IN ('admin', 'student')),
+  age_group text NOT NULL DEFAULT 'kids' CHECK (age_group IN ('kids', 'teens')),
+  student_password text NOT NULL DEFAULT '',
   xp integer NOT NULL DEFAULT 0 CHECK (xp >= 0),
   current_level integer NOT NULL DEFAULT 1 CHECK (current_level BETWEEN 1 AND 5),
   avatar jsonb NOT NULL DEFAULT '{"base":"warm","hair":"short","outfit":"hoodie","accessory":"glasses","bg":"sky"}'::jsonb,
@@ -66,6 +68,7 @@ CREATE TABLE IF NOT EXISTS public.submissions (
 
 -- 5) الفهارس لتحسين الأداء
 CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
+CREATE INDEX IF NOT EXISTS idx_profiles_role_age_group ON public.profiles(role, age_group);
 CREATE INDEX IF NOT EXISTS idx_student_sessions_student ON public.student_sessions(student_id, session_number);
 CREATE INDEX IF NOT EXISTS idx_submissions_student ON public.submissions(student_id, session_number);
 CREATE INDEX IF NOT EXISTS idx_submissions_status ON public.submissions(status);
@@ -124,6 +127,8 @@ BEGIN
   IF NOT public.is_admin() THEN
     NEW.role = OLD.role;
     NEW.email = OLD.email;
+    NEW.age_group = OLD.age_group;
+    NEW.student_password = OLD.student_password;
   END IF;
   RETURN NEW;
 END;
@@ -144,6 +149,8 @@ AS $$
 DECLARE
   v_role text;
   v_name text;
+  v_age_group text;
+  v_student_password text;
   v_sess integer;
 BEGIN
   v_role := COALESCE(NULLIF(NEW.raw_app_meta_data ->> 'role', ''), 'student');
@@ -156,8 +163,15 @@ BEGIN
     split_part(COALESCE(NEW.email, 'طالب'), '@', 1)
   );
 
-  INSERT INTO public.profiles (id, full_name, email, role)
-  VALUES (NEW.id, v_name, COALESCE(NEW.email, ''), v_role)
+  v_age_group := lower(trim(COALESCE(NULLIF(NEW.raw_user_meta_data ->> 'age_group', ''), 'kids')));
+  IF v_age_group NOT IN ('kids', 'teens') THEN
+    v_age_group := 'kids';
+  END IF;
+
+  v_student_password := COALESCE(NEW.raw_user_meta_data ->> 'student_password', '');
+
+  INSERT INTO public.profiles (id, full_name, email, role, age_group, student_password)
+  VALUES (NEW.id, v_name, COALESCE(NEW.email, ''), v_role, v_age_group, v_student_password)
   ON CONFLICT (id) DO NOTHING;
 
   -- توليد 8 سيشنات مستقلة للطالب (السيشن 1 مفتوحة والباقي مغلق)
@@ -184,11 +198,15 @@ CREATE TRIGGER on_auth_user_created
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
 -- 10) دالة آمنة للأدمن لإنشاء حساب طالب جديد + 8 سيشنات دون الخروج من جلسة الأدمن
+DROP FUNCTION IF EXISTS public.admin_create_student(text, text, text, timestamptz);
+DROP FUNCTION IF EXISTS public.admin_create_student(text, text, text, timestamptz, text);
+
 CREATE OR REPLACE FUNCTION public.admin_create_student(
   p_full_name text,
   p_email text,
   p_password text,
-  p_next_session_at timestamptz DEFAULT NULL
+  p_next_session_at timestamptz DEFAULT NULL,
+  p_age_group text DEFAULT 'kids'
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -199,9 +217,14 @@ DECLARE
   v_user_id uuid := gen_random_uuid();
   v_clean_email text := lower(trim(COALESCE(p_email, '')));
   v_clean_name text := trim(COALESCE(p_full_name, ''));
+  v_age_group text := lower(trim(COALESCE(NULLIF(p_age_group, ''), 'kids')));
 BEGIN
   IF NOT public.is_admin() THEN
     RAISE EXCEPTION 'غير مصرح: صلاحية المدرب مطلوبة لإضافة طالب.';
+  END IF;
+
+  IF v_age_group NOT IN ('kids', 'teens') THEN
+    RAISE EXCEPTION 'يرجى اختيار فئة صحيحة للطالب (الصغيرين أو الكبار).';
   END IF;
 
   IF length(v_clean_name) < 2 THEN
@@ -245,7 +268,11 @@ BEGIN
     extensions.crypt(p_password, extensions.gen_salt('bf')),
     now(),
     '{"provider":"email","providers":["email"],"role":"student"}'::jsonb,
-    jsonb_build_object('full_name', v_clean_name),
+    jsonb_build_object(
+      'full_name', v_clean_name,
+      'age_group', v_age_group,
+      'student_password', p_password
+    ),
     now(),
     now(),
     '',
@@ -274,6 +301,11 @@ BEGIN
     now()
   );
 
+  UPDATE public.profiles
+  SET age_group = v_age_group,
+      student_password = p_password
+  WHERE id = v_user_id;
+
   IF p_next_session_at IS NOT NULL THEN
     UPDATE public.student_sessions
     SET next_session_at = p_next_session_at
@@ -283,13 +315,14 @@ BEGIN
   RETURN jsonb_build_object(
     'id', v_user_id,
     'full_name', v_clean_name,
-    'email', v_clean_email
+    'email', v_clean_email,
+    'age_group', v_age_group
   );
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_create_student(text, text, text, timestamptz) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.admin_create_student(text, text, text, timestamptz) TO authenticated;
+REVOKE ALL ON FUNCTION public.admin_create_student(text, text, text, timestamptz, text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.admin_create_student(text, text, text, timestamptz, text) TO authenticated;
 
 -- 11) تفعيل سياسات الحماية (RLS) وصلاحيات الجداول
 GRANT USAGE ON SCHEMA public TO authenticated;

@@ -581,54 +581,55 @@
     mobileAvatarSlot.innerHTML = avatarHtml;
 
     topStatsBar.innerHTML = `
-      <div class="student-welcome-group">
-        <button type="button" class="top-avatar-btn" id="top-avatar-trigger" title="تخصيص الشخصية">
-          ${avatarHtml}
-        </button>
-        <div class="welcome-text">
-          <h2>✨ أهلاً يا بطل، ${user.name} 👋</h2>
-          <p>${levelInfo.current.icon} المستوى ${levelInfo.current.level}: <strong>${levelInfo.current.titleAr}</strong> — نستكشف معاً عالم التكنولوجيا والذكاء الاصطناعي</p>
-        </div>
-      </div>
-
-      <div class="stats-pills-row">
-        <div class="xp-progress-chip">
-          <div class="xp-chip-top">
-            <span>⭐ ${progress.xp} نجمة</span>
-            <span>${levelInfo.next ? `متبقي ${levelInfo.xpToNext} نجمة للمستوى ${levelInfo.next.level}` : 'أعلى مستوى! 👑'}</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${levelInfo.progressPercent}%"></div>
+      <div class="top-bar-unified">
+        <div class="student-welcome-group">
+          <button type="button" class="top-avatar-btn" id="top-avatar-trigger" title="تخصيص الشخصية">
+            ${avatarHtml}
+          </button>
+          <div class="welcome-text">
+            <h2>أهلاً يا بطل، ${user.name}! 👋</h2>
+            <p>${levelInfo.current.icon} المستوى ${levelInfo.current.level}: <strong>${levelInfo.current.titleAr}</strong></p>
           </div>
         </div>
 
-        <div class="stat-chip">
-          <div class="stat-chip-icon" style="background:var(--mint-soft);">🏝️</div>
-          <div class="stat-chip-info">
-            <strong>${progress.completedLessons.length} / 8</strong>
-            <span>جزر مكتملة</span>
+        <div class="stats-pills-row">
+          <div class="stat-pill-capsule is-gold">
+            <span class="capsule-ico">⭐</span>
+            <strong>${progress.xp} نجمة</strong>
+          </div>
+
+          <div class="stat-pill-capsule is-purple">
+            <span class="capsule-ico">🏅</span>
+            <strong>${progress.earnedBadges.length} / 8 شارات</strong>
+          </div>
+
+          <div class="stat-pill-capsule is-mint">
+            <span class="capsule-ico">🏝️</span>
+            <strong>${progress.completedLessons.length} / 8 جزر</strong>
+          </div>
+
+          <div class="xp-progress-chip">
+            <div class="xp-chip-top">
+              <span>${levelInfo.next ? `🏆 للمستوى ${levelInfo.next.level}` : '🏆 أعلى مستوى'}</span>
+              <span>${levelInfo.next ? `متبقي ${levelInfo.xpToNext} ★` : '100%'}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${levelInfo.progressPercent}%"></div>
+            </div>
           </div>
         </div>
 
-        <div class="stat-chip">
-          <div class="stat-chip-icon" style="background:var(--yellow-soft);">🏅</div>
-          <div class="stat-chip-info">
-            <strong>${progress.earnedBadges.length} / 8</strong>
-            <span>شارات مكتسبة</span>
+        <div class="top-brand-badge" aria-hidden="true">
+          <svg class="top-star-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4 L39.8 20.6 L58 23.2 L44.8 36 L48 54 L32 45.4 L16 54 L19.2 36 L6 23.2 L24.2 20.6 Z" fill="#FACC15" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="26" cy="30" r="2.6" fill="#1E3A5F"/>
+            <circle cx="38" cy="30" r="2.6" fill="#1E3A5F"/>
+            <path d="M27 37 Q32 41 37 37" fill="none" stroke="#1E3A5F" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="top-brand-text">
+            <strong>TAMAYYUZ</strong>
+            <span>التميّز</span>
           </div>
-        </div>
-      </div>
-
-      <div class="top-brand-badge" aria-hidden="true">
-        <svg class="top-star-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <path d="M32 4 L39.8 20.6 L58 23.2 L44.8 36 L48 54 L32 45.4 L16 54 L19.2 36 L6 23.2 L24.2 20.6 Z" fill="#FACC15" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="26" cy="30" r="2.6" fill="#1E3A5F"/>
-          <circle cx="38" cy="30" r="2.6" fill="#1E3A5F"/>
-          <path d="M27 37 Q32 41 37 37" fill="none" stroke="#1E3A5F" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <div class="top-brand-text">
-          <strong>TAMAYYUZ</strong>
-          <span>التميّز</span>
         </div>
       </div>
     `;
@@ -674,30 +675,50 @@
       const coachNote = sessRow && sessRow.admin_notes ? sessRow.admin_notes.trim() : '';
 
       dashScheduleHtml = `
-        <div class="session-1on1-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <strong style="color:var(--navy);">📅 جلستك الخاصة (${activeLesson.titleAr})</strong>
+        <div class="card session-1on1-card">
+          <div class="card-title-row" style="margin-bottom:12px;">
+            <h3 class="card-title"><span>📅</span> جلستي القادمة</h3>
             ${
               nextDateStr
                 ? `<span class="session-schedule-pill">🕒 ${escapeHtml(nextDateStr)}</span>`
                 : `<span class="pill pill-blue">سيتم تحديد الموعد مع المدرب</span>`
             }
           </div>
-          ${
-            coachNote
-              ? `<div class="admin-note-box"><strong>ملاحظة مدربك لك:</strong> ${escapeHtml(coachNote)}</div>`
-              : `<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">لا توجد ملاحظات إضافية من المدرب على هذه السيشن حالياً.</p>`
-          }
+          <div class="session-warm-box">
+            <strong class="session-lesson-tag">موعد الجلسة مع المدرب — ${activeLesson.titleAr}</strong>
+            ${
+              coachNote
+                ? `<div class="admin-note-box"><strong>ملاحظة مدربك لك:</strong> ${escapeHtml(coachNote)}</div>`
+                : `<p class="session-empty-note">لا توجد ملاحظات إضافية من المدرب على هذه السيشن حالياً.</p>`
+            }
+          </div>
+        </div>
+      `;
+    } else {
+      dashScheduleHtml = `
+        <div class="card session-1on1-card session-graduated-card">
+          <div class="card-title-row" style="margin-bottom:10px;">
+            <h3 class="card-title"><span>🎓</span> شهادة التخرج جاهزة!</h3>
+            <span class="pill pill-mint">تم إتمام 8 / 8 جزر ✓</span>
+          </div>
+          <div class="session-warm-box" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <p class="session-empty-note" style="color:#14213D;font-weight:800;">
+              مبروك يا بطل التميّز! أتممت رحلة المستكشف الرقمي بنجاح وتستطيع استعراض شهادتك الرسمية الآن.
+            </p>
+            <button type="button" class="btn btn-sm btn-yellow" id="dash-card-grad-btn">عرض الشهادة 🎓</button>
+          </div>
         </div>
       `;
     }
+
+    const activeMissionPct = totalMissions > 0 ? Math.round((doneMissions / totalMissions) * 100) : 0;
 
     mainContent.innerHTML = `
       <div class="student-dashboard-shell">
         <div class="view-header dash-compact-header">
           <div>
-            <h1>لوحة المستكشف الرقمي 🧭</h1>
-            <p>تابع رحلتك في عالم التكنولوجيا والذكاء الاصطناعي — استكشف، تعلّم، أبدع، وحقّق!</p>
+            <h1>لوحة المستكشف الرقمي 🚀</h1>
+            <p>رحلتك في عالم التكنولوجيا والذكاء الاصطناعي — استكشف، تعلّم، وأبدع!</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             ${
@@ -716,12 +737,12 @@
         </div>
 
         <div class="dashboard-grid dash-pastel-grid">
-          <!-- Center Stage: Floating 8-Island Adventure Map + 1-on-1 Session Info -->
+          <!-- Right / Center Wide Stage: Adventure Map + Next Session -->
           <div class="dashboard-col dash-center-stage">
             <div class="card adventure-hero-card">
               <div class="card-title-row">
                 <div class="adventure-ribbon-title">
-                  <span class="ribbon-icon">🗺️</span>
+                  <span class="ribbon-icon">🏝️</span>
                   <h3 class="card-title">مسار رحلتي</h3>
                 </div>
                 <button type="button" class="btn btn-sm btn-outline" id="minimap-full-btn">عرض الخريطة كاملة</button>
@@ -730,34 +751,38 @@
                 ${MAP.renderMiniMapSVG(progress)}
               </div>
               <p class="adventure-map-caption">
-                الرحلة كاملة عبر 8 جزر تعليمية — وأنت الآن ${isGraduated ? 'خريج رسمي للبرنامج 🏆' : `في الدرس ${activeLesson.id}: <strong>${activeLesson.titleAr}</strong>`}.
+                رحلتك عبر 8 جزر تعليمية — ${isGraduated ? 'أنت الآن خريج رسمي للبرنامج 🏆' : `أنت الآن في الدرس ${activeLesson.id}: <strong>${activeLesson.titleAr}</strong>`}
               </p>
             </div>
 
             ${dashScheduleHtml}
           </div>
 
-          <!-- Left Column: Continue Learning, Recent Achievements, Daily Challenge -->
+          <!-- Left Spotlight Column: Current Lesson + Recent Achievements -->
           <div class="dashboard-col dash-side-stack">
-            <!-- Continue Learning -->
+            <!-- Current Lesson Card -->
             <div class="card continue-card">
               <div class="continue-top">
-                <span class="continue-eyebrow">${isGraduated ? '🏆 خريج برنامج المستكشف الرقمي' : '🎯 واصل المغامرة'}</span>
+                <span class="continue-eyebrow">${isGraduated ? '🏆 خريج المستكشف الرقمي' : '▶ واصل المغامرة'}</span>
                 <span class="pill pill-yellow">الدرس ${activeLesson.id}</span>
               </div>
               <div class="continue-visual-banner" aria-hidden="true">
                 <div class="continue-emoji-box">${activeLesson.emoji}</div>
               </div>
               <div class="continue-body">
-                <div>
-                  <h3>${isGraduated ? 'مبروك إتمام الرحلة كاملة! 🎉' : activeLesson.titleAr}</h3>
-                  <div class="continue-en">(${doneMissions}/${totalMissions} مهام مكتملة)</div>
-                  <p class="continue-desc">${
-                    isGraduated
-                      ? 'أتممت الجزر الثماني جميعها بنجاح! يمكنك استعراض شهادة التخرج وطباعتها أو مراجعة أي جزيرة.'
-                      : activeLesson.shortDesc
-                  }</p>
+                <h3>${isGraduated ? 'مبروك إتمام الرحلة كاملة! 🎉' : activeLesson.titleAr}</h3>
+                <div class="continue-mission-meta">
+                  <span>${doneMissions}/${totalMissions} مهام مكتملة</span>
+                  <span>${activeMissionPct}%</span>
                 </div>
+                <div class="progress-track continue-mini-track">
+                  <div class="progress-fill" style="width:${activeMissionPct}%"></div>
+                </div>
+                <p class="continue-desc">${
+                  isGraduated
+                    ? 'أتممت الجزر الثماني جميعها بنجاح! يمكنك استعراض شهادة التخرج وطباعتها أو مراجعة أي جزيرة.'
+                    : activeLesson.shortDesc
+                }</p>
               </div>
               <div class="continue-actions">
                 ${
@@ -778,20 +803,20 @@
               </div>
             </div>
 
-            <!-- Recent Achievements -->
+            <!-- Recent Achievements (Medals Grid) -->
             <div class="card achievements-side-card">
               <div class="card-title-row">
-                <h3 class="card-title"><i data-lucide="award"></i> أحدث الإنجازات</h3>
+                <h3 class="card-title"><span>✨</span> أحدث الإنجازات</h3>
                 <button type="button" class="btn btn-sm btn-outline" id="dash-all-badges-btn">كل الشارات</button>
               </div>
-              <div class="mini-badges-grid">
+              <div class="mini-badges-grid dash-medals-grid">
                 ${previewBadges
                   .map((b) => {
                     const earned = progress.earnedBadges.includes(b.id);
                     return `
-                      <div class="mini-badge-item ${earned ? '' : 'locked'}">
-                        <div class="mini-badge-icon">${earned ? b.icon : '🔒'}</div>
-                        <div>
+                      <div class="mini-badge-item dash-medal-card ${earned ? 'earned' : 'locked'}">
+                        <div class="mini-badge-icon dash-medal-ring">${earned ? b.icon : '🔒'}</div>
+                        <div class="dash-medal-text">
                           <strong>${b.titleAr}</strong>
                           <small>${earned ? 'مكتسبة ✓' : 'مقفلة'}</small>
                         </div>
@@ -801,7 +826,10 @@
                   .join('')}
               </div>
             </div>
+          </div>
 
+          <!-- Bottom Full-Width Band: Daily Challenge + Overall Progress -->
+          <div class="dash-bottom-band">
             <!-- Daily Challenge -->
             <div class="card daily-challenge-card">
               <div class="card-title-row">
@@ -846,51 +874,51 @@
                 </button>
               </div>
             </div>
-          </div>
 
-          <!-- Bottom Full-Width Course Progress Bar with Treasure Chest -->
-          <div class="card overall-progress-bar-card dash-bottom-bar">
-            <div class="card-title-row">
-              <div class="treasure-title-group">
-                <svg class="treasure-chest-svg" viewBox="0 0 64 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M10 22 C10 10, 54 10, 54 22 Z" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
-                  <rect x="8" y="22" width="48" height="28" rx="6" fill="#B45309" stroke="#78350F" stroke-width="2.5"/>
-                  <rect x="16" y="13" width="6" height="37" fill="#FACC15"/>
-                  <rect x="42" y="13" width="6" height="37" fill="#FACC15"/>
-                  <rect x="8" y="22" width="48" height="6" fill="#FDE047"/>
-                  <rect x="27" y="24" width="10" height="12" rx="3" fill="#FACC15" stroke="#78350F" stroke-width="2"/>
-                  <circle cx="32" cy="30" r="2" fill="#78350F"/>
-                </svg>
-                <h3 class="card-title" style="margin:0;">التقدم العام في الدورة</h3>
+            <!-- Overall Progress Card -->
+            <div class="card overall-progress-bar-card">
+              <div class="card-title-row">
+                <div class="treasure-title-group">
+                  <svg class="treasure-chest-svg" viewBox="0 0 64 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M10 22 C10 10, 54 10, 54 22 Z" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+                    <rect x="8" y="22" width="48" height="28" rx="6" fill="#B45309" stroke="#78350F" stroke-width="2.5"/>
+                    <rect x="16" y="13" width="6" height="37" fill="#FACC15"/>
+                    <rect x="42" y="13" width="6" height="37" fill="#FACC15"/>
+                    <rect x="8" y="22" width="48" height="6" fill="#FDE047"/>
+                    <rect x="27" y="24" width="10" height="12" rx="3" fill="#FACC15" stroke="#78350F" stroke-width="2"/>
+                    <circle cx="32" cy="30" r="2" fill="#78350F"/>
+                  </svg>
+                  <h3 class="card-title" style="margin:0;">التقدم العام في الدورة</h3>
+                </div>
+                <span class="pill pill-mint">${Math.round((progress.completedLessons.length / 8) * 100)}% مكتمل</span>
               </div>
-              <span class="pill pill-mint">بيانات خاصة بك • ${Math.round((progress.completedLessons.length / 8) * 100)}%</span>
-            </div>
-            <div class="overall-bars overall-bars-horizontal">
-              <div>
-                <div class="progress-row-head">
-                  <span>الجزر المكتملة (8 جزر)</span>
-                  <span>${progress.completedLessons.length} / 8</span>
+              <div class="overall-bars overall-bars-stack">
+                <div>
+                  <div class="progress-row-head">
+                    <span>الجزر المكتملة (8 جزر)</span>
+                    <span>${progress.completedLessons.length} / 8</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${Math.round((progress.completedLessons.length / 8) * 100)}%"></div>
+                  </div>
                 </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width:${Math.round((progress.completedLessons.length / 8) * 100)}%"></div>
+                <div>
+                  <div class="progress-row-head">
+                    <span>المهام التفاعلية المنجزة</span>
+                    <span>${completedAllMissions} / ${totalAllMissions}</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${Math.round((completedAllMissions / totalAllMissions) * 100)}%"></div>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <div class="progress-row-head">
-                  <span>المهام التفاعلية المنجزة</span>
-                  <span>${completedAllMissions} / ${totalAllMissions}</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width:${Math.round((completedAllMissions / totalAllMissions) * 100)}%"></div>
-                </div>
-              </div>
-              <div>
-                <div class="progress-row-head">
-                  <span>اختبارات الكتاب الرقمي</span>
-                  <span>${progress.completedKnowledgeChecks.length} / 8</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width:${Math.round((progress.completedKnowledgeChecks.length / 8) * 100)}%"></div>
+                <div>
+                  <div class="progress-row-head">
+                    <span>اختبارات الكتاب الرقمي</span>
+                    <span>${progress.completedKnowledgeChecks.length} / 8</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${Math.round((progress.completedKnowledgeChecks.length / 8) * 100)}%"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -903,6 +931,8 @@
     document.getElementById('dash-open-map-btn').addEventListener('click', () => setView('map'));
     const gradHeaderBtn = document.getElementById('dash-open-grad-btn');
     if (gradHeaderBtn) gradHeaderBtn.addEventListener('click', () => setView('graduation'));
+    const gradCardBtn = document.getElementById('dash-card-grad-btn');
+    if (gradCardBtn) gradCardBtn.addEventListener('click', () => setView('graduation'));
     const gradContBtn = document.getElementById('continue-grad-btn');
     if (gradContBtn) gradContBtn.addEventListener('click', () => setView('graduation'));
     document.getElementById('minimap-full-btn').addEventListener('click', () => setView('map'));
