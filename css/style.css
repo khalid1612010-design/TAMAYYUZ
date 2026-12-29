@@ -3764,93 +3764,164 @@ body.zoom-teaching-mode .concept-card p {
   line-height: 1.15;
 }
 
-/* Friendly blue sidebar & calm sky-blue pastel backdrop for Student experience */
+/* Friendly navy sidebar & calm sky-blue pastel backdrop for Student experience */
 .app-shell:has(.student-welcome-group) {
-  background: linear-gradient(180deg, #C9E7FA 0%, #DEF0FC 45%, #EBF6FE 100%);
+  background: linear-gradient(180deg, #CFEAFA 0%, #E3F3FD 45%, #F2F9FF 100%);
 }
 
 .app-shell:has(.student-welcome-group) .app-sidebar {
-  background: linear-gradient(180deg, #1E4478 0%, #173663 100%);
-  box-shadow: -6px 0 24px rgba(23, 54, 99, 0.16);
-  padding: 14px 14px;
+  background: linear-gradient(180deg, #16335B 0%, #0F2647 100%);
+  box-shadow: -6px 0 26px rgba(15, 38, 71, 0.2);
+  padding: 16px 14px;
 }
 
 .app-shell:has(.student-welcome-group) .sidebar-header {
-  padding: 2px 4px 12px;
+  padding: 4px 4px 14px;
 }
 
 .app-shell:has(.student-welcome-group) .sidebar-nav {
-  padding: 10px 0;
-  gap: 3px;
+  padding: 12px 0;
+  gap: 5px;
 }
 
 .app-shell:has(.student-welcome-group) .sidebar-footer {
   padding-top: 10px;
-  gap: 7px;
+  gap: 8px;
 }
 
 .app-shell:has(.student-welcome-group) .nav-item {
-  color: #E0EDFF;
-  border-radius: 14px;
-  padding: 9px 13px;
-  font-size: 0.9rem;
+  color: #DCEBFF;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
 }
 
 .app-shell:has(.student-welcome-group) .nav-item:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
   color: #FFFFFF;
 }
 
 .app-shell:has(.student-welcome-group) .nav-item.active {
-  background: #FFFFFF;
-  color: #1E4478;
-  box-shadow: 0 8px 18px rgba(13, 22, 41, 0.18);
+  background: linear-gradient(135deg, #FEF08A 0%, #FACC15 100%);
+  color: #14213D;
+  box-shadow: 0 8px 18px rgba(250, 204, 21, 0.28);
   font-weight: 900;
 }
 
 .app-shell:has(.student-welcome-group) .nav-item.active .nav-badge {
-  background: #FEF3C7;
-  color: #B45309;
+  background: rgba(20, 33, 61, 0.14);
+  color: #14213D;
 }
 
-/* Sky-blue pastel top bar with warm cream Welcome banner + White XP/Level card */
+/* Unified Floating Student Top Bar */
 .app-shell:has(.student-welcome-group) .top-stats-bar {
   background: transparent;
   border-bottom: none;
-  padding: 18px 26px 8px;
+  padding: 18px 26px 6px;
   position: static;
 }
 
+.top-bar-unified {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.97);
+  border: 2px solid #FFFFFF;
+  border-radius: 24px;
+  padding: 8px 14px;
+  box-shadow: 0 10px 26px rgba(22, 51, 91, 0.08);
+}
+
 .app-shell:has(.student-welcome-group) .student-welcome-group {
-  background: linear-gradient(135deg, #FFFDF5 0%, #FDF2CE 100%);
-  border: 2px solid rgba(255, 255, 255, 0.92);
-  border-radius: 22px;
-  padding: 10px 18px;
-  box-shadow: 0 8px 24px rgba(30, 68, 120, 0.08);
-  flex: 1 1 320px;
+  background: linear-gradient(135deg, #FFFDF2 0%, #FEF3C7 100%);
+  border: 1.5px solid #FDE68A;
+  border-radius: 18px;
+  padding: 6px 12px;
+  gap: 10px;
+  flex: 0 1 auto;
+}
+
+.app-shell:has(.student-welcome-group) .welcome-text h2 {
+  font-size: 0.96rem;
+}
+
+.app-shell:has(.student-welcome-group) .welcome-text p {
+  font-size: 0.76rem;
 }
 
 .app-shell:has(.student-welcome-group) .top-avatar-btn {
-  width: 60px;
-  height: 60px;
-  border-radius: 18px;
-  border: 3px solid #FACC15;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 2.5px solid #FACC15;
   background: #FFFFFF;
 }
 
 .app-shell:has(.student-welcome-group) .stats-pills-row {
-  background: rgba(255, 255, 255, 0.96);
-  border: 2px solid #FFFFFF;
-  border-radius: 22px;
-  padding: 10px 16px;
-  box-shadow: 0 8px 24px rgba(30, 68, 120, 0.08);
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  gap: 8px;
 }
 
-.app-shell:has(.student-welcome-group) .xp-progress-chip,
-.app-shell:has(.student-welcome-group) .stat-chip {
+.stat-pill-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #14213D;
+  border: 1.5px solid #E2E8F0;
+  background: #F8FAFC;
+  white-space: nowrap;
+}
+
+.stat-pill-capsule.is-gold {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+
+.stat-pill-capsule.is-purple {
+  background: #F5F3FF;
+  border-color: #DDD6FE;
+  color: #5B21B6;
+}
+
+.stat-pill-capsule.is-mint {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+
+.app-shell:has(.student-welcome-group) .xp-progress-chip {
+  min-width: 142px;
   background: #F8FBFF;
-  border-color: #E2EEFA;
+  border: 1.5px solid #DBEAFE;
   border-radius: 14px;
+  padding: 5px 10px;
+}
+
+.app-shell:has(.student-welcome-group) .xp-chip-top {
+  font-size: 0.72rem;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.app-shell:has(.student-welcome-group) .top-brand-badge {
+  padding: 5px 10px;
+  flex-shrink: 0;
+}
+
+.app-shell:has(.student-welcome-group) .top-star-svg {
+  width: 32px;
+  height: 32px;
 }
 
 .app-shell:has(.student-welcome-group) .xp-progress-chip .progress-fill {
@@ -3859,17 +3930,23 @@ body.zoom-teaching-mode .concept-card p {
 
 /* Main Dashboard Pastel Grid Layout */
 .student-dashboard-shell .dash-compact-header {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .student-dashboard-shell .dash-compact-header h1 {
-  font-size: 1.45rem;
-  color: #16325C;
+  font-size: 1.48rem;
+  color: #14213D;
+}
+
+.student-dashboard-shell .dash-compact-header .btn-primary {
+  background: linear-gradient(135deg, #38BDF8 0%, #3B82F6 100%);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25);
 }
 
 .dash-pastel-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) 330px;
+  grid-template-columns: minmax(0, 1.85fr) 340px;
   grid-template-areas:
     "center side"
     "bottom bottom";
@@ -3879,41 +3956,49 @@ body.zoom-teaching-mode .concept-card p {
 
 .dash-center-stage {
   grid-area: center;
+  display: grid;
+  gap: 18px;
 }
 
 .dash-side-stack {
   grid-area: side;
+  display: grid;
+  gap: 18px;
 }
 
-.dash-bottom-bar {
+.dash-bottom-band {
   grid-area: bottom;
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 20px;
+  align-items: stretch;
 }
 
 .student-dashboard-shell .card {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.98);
   border: 2px solid rgba(255, 255, 255, 0.95);
-  border-radius: 24px;
-  box-shadow: 0 12px 28px rgba(30, 68, 120, 0.08);
+  border-radius: 26px;
+  box-shadow: 0 12px 30px rgba(22, 51, 91, 0.07);
 }
 
 /* Center Adventure Hero Card */
 .adventure-hero-card {
-  padding: 18px 20px;
+  padding: 20px 22px;
 }
 
 .adventure-ribbon-title {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #FDE68A, #FACC15);
-  color: #16325C;
+  background: linear-gradient(135deg, #FEF08A, #FACC15);
+  color: #14213D;
   padding: 6px 16px;
   border-radius: 14px;
-  box-shadow: 0 4px 10px rgba(250, 204, 21, 0.35);
+  box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
 }
 
 .adventure-ribbon-title .card-title {
-  color: #16325C;
+  color: #14213D;
   font-size: 1.04rem;
   font-weight: 900;
 }
@@ -3928,18 +4013,44 @@ body.zoom-teaching-mode .concept-card p {
 }
 
 .adventure-map-caption {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: #476282;
   font-weight: 700;
   margin-top: 12px;
   text-align: center;
 }
 
-/* Left Column: Continue / Today's Mission Card restyled to soft white + sky illustration + warm gold CTA */
+/* Next Session Card inside Wide Column */
+.student-dashboard-shell .session-1on1-card {
+  padding: 18px 22px;
+}
+
+.session-warm-box {
+  background: #FFFDF5;
+  border: 1.5px solid #FDE68A;
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.session-lesson-tag {
+  display: block;
+  color: #14213D;
+  font-size: 0.94rem;
+  margin-bottom: 6px;
+}
+
+.session-empty-note {
+  font-size: 0.85rem;
+  color: #64748B;
+  margin: 0;
+}
+
+/* Left Column: Continue / Current Lesson Card */
 .student-dashboard-shell .continue-card {
-  background: rgba(255, 255, 255, 0.97);
-  color: #16325C;
+  background: #FFFFFF;
+  color: #14213D;
   border: 2px solid #FFFFFF;
+  padding: 20px;
 }
 
 .student-dashboard-shell .continue-card::after {
@@ -3950,54 +4061,83 @@ body.zoom-teaching-mode .concept-card p {
   background: #EFF6FF;
   color: #1D4ED8;
   font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
 }
 
 .continue-visual-banner {
-  background: linear-gradient(135deg, #DBEAFE 0%, #EDE9FE 55%, #FEF3C7 100%);
-  border-radius: 18px;
-  padding: 14px;
+  background: linear-gradient(135deg, #DBEAFE 0%, #E0F2FE 55%, #FEF3C7 100%);
+  border-radius: 20px;
+  padding: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;
-  border: 1.5px solid #E0E7FF;
+  margin: 12px 0 14px;
+  border: 1.5px solid #DBEAFE;
 }
 
 .student-dashboard-shell .continue-emoji-box {
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
   background: #FFFFFF;
-  border: 2px solid #FDE047;
-  box-shadow: 0 6px 14px rgba(30, 68, 120, 0.12);
+  border: 2.5px solid #FACC15;
+  box-shadow: 0 6px 14px rgba(22, 51, 91, 0.12);
 }
 
 .student-dashboard-shell .continue-body {
-  margin-bottom: 14px;
+  display: block;
+  margin-bottom: 16px;
 }
 
 .student-dashboard-shell .continue-body h3 {
-  font-size: 1.18rem;
-  color: #16325C;
+  font-size: 1.15rem;
+  color: #14213D;
   font-weight: 900;
+  line-height: 1.45;
+  margin-bottom: 8px;
 }
 
-.student-dashboard-shell .continue-en {
+.continue-mission-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 800;
   color: #059669;
+  margin-bottom: 6px;
+}
+
+.continue-mini-track {
+  height: 7px;
+  background: #E2E8F0;
+  margin-bottom: 10px;
+}
+
+.continue-mini-track .progress-fill {
+  background: linear-gradient(90deg, #10B981, #34D399);
 }
 
 .student-dashboard-shell .continue-desc {
   color: #52627A;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.student-dashboard-shell .continue-actions {
+  display: grid;
+  gap: 8px;
 }
 
 .student-dashboard-shell .continue-actions .btn-yellow {
   width: 100%;
   border-radius: 999px;
   background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
-  color: #16325C;
+  color: #14213D;
   font-weight: 900;
-  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
 }
 
 .student-dashboard-shell .continue-actions .btn-outline {
@@ -4007,9 +4147,64 @@ body.zoom-teaching-mode .concept-card p {
   color: #1E3A5F;
 }
 
+/* Recent Achievements Medal Showcase */
+.dash-medals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.dash-medal-card {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 18px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  gap: 7px;
+}
+
+.dash-medal-card.earned {
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+  border-color: #FDE68A;
+}
+
+.dash-medal-ring {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  background: #FFFFFF;
+  border: 2.5px solid #CBD5E1;
+  box-shadow: 0 4px 10px rgba(20, 33, 61, 0.08);
+}
+
+.dash-medal-card.earned .dash-medal-ring {
+  border-color: #F59E0B;
+}
+
+.dash-medal-text strong {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #14213D;
+}
+
+.dash-medal-text small {
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
 /* Daily Challenge Lavender Inner Card */
 .student-dashboard-shell .daily-challenge-card {
   border-top: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .daily-lavender-stage {
@@ -4026,7 +4221,11 @@ body.zoom-teaching-mode .concept-card p {
 
 /* Bottom Treasure Chest Overall Progress Bar */
 .overall-progress-bar-card {
-  padding: 18px 24px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
 }
 
 .treasure-title-group {
@@ -4036,19 +4235,19 @@ body.zoom-teaching-mode .concept-card p {
 }
 
 .treasure-chest-svg {
-  width: 52px;
-  height: 46px;
+  width: 50px;
+  height: 44px;
   flex-shrink: 0;
   filter: drop-shadow(0 4px 8px rgba(180, 83, 9, 0.22));
 }
 
-.overall-bars-horizontal {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.overall-bars-stack {
+  display: grid;
+  gap: 14px;
 }
 
 .overall-progress-bar-card .progress-track {
-  height: 12px;
+  height: 11px;
   background: #E2EEFA;
 }
 
@@ -4056,7 +4255,7 @@ body.zoom-teaching-mode .concept-card p {
   background: linear-gradient(90deg, #F59E0B, #FACC15, #FDE047);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .dash-pastel-grid {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -4065,14 +4264,19 @@ body.zoom-teaching-mode .concept-card p {
       "bottom";
   }
 
-  .overall-bars-horizontal {
+  .dash-bottom-band {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
   .app-shell:has(.student-welcome-group) .top-stats-bar {
-    padding: 14px 16px 4px;
+    padding: 12px 14px 4px;
+  }
+
+  .top-bar-unified {
+    padding: 10px 12px;
+    border-radius: 20px;
   }
 
   .top-brand-badge {

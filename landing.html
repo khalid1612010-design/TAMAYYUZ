@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مستكشف العالم الرقمي | تميّز — كورس الذكاء الاصطناعي للأطفال (9–12 سنة)</title>
+  <meta name="description" content="حوّل شغف طفلك بالألعاب والإنترنت إلى مهارة حقيقية في الذكاء الاصطناعي — دورة تفاعلية مباشرة (8 حصص × 45 دقيقة) ومنصة تعليمية آمنة بالأوسمة والنقاط." />
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --indigo-dark: #161642;
+      --indigo-hero: #23236B;
+      --indigo-deep: #1E2563;
+      --violet-glow: #422B8E;
+      --navy: #14213D;
+      --blue: #3B82F6;
+      --cyan: #22D3EE;
+      --orange: #F97316;
+      --amber: #F59E0B;
+      --yellow: #FACC15;
+      --mint: #10B981;
+      --purple: #7C3AED;
+      --surface: #FFFFFF;
+      --ice-bg: #F2F6FC;
+      --text-main: #1A2246;
+      --text-muted: #5A6782;
+      --border: #E2E9F5;
+      --danger: #EF4444;
+      --danger-soft: #FEF2F2;
+      --wa: #22C55E;
+      --wa-deep: #16A34A;
+
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --shadow-sm: 0 4px 14px rgba(22, 22, 66, 0.06);
+      --shadow-md: 0 12px 30px rgba(22, 22, 66, 0.09);
+      --shadow-lg: 0 22px 48px rgba(22, 22, 66, 0.16);
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==================== BUTTONS & PILLS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-lg {
+      padding: 13px 26px;
+      font-size: 1.02rem;
+    }
+
+    .btn-indigo {
+      background: linear-gradient(135deg, #272770 0%, #1B1B56 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(27, 27, 86, 0.25);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--indigo-deep);
+      border-color: #CBD5E1;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--indigo-hero);
+      background: #F5F7FF;
+    }
+
+    .btn-hero-cta {
+      background: linear-gradient(135deg, #F59E0B 0%, #F97316 55%, #06B6D4 125%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 26px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.25;
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.36);
+    }
+
+    .btn-hero-cta strong {
+      font-size: 1.06rem;
+      font-weight: 900;
+    }
+
+    .btn-hero-cta small {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0.94;
+    }
+
+    .btn-hero-glass {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 14px 22px;
+      font-weight: 800;
+    }
+
+    .btn-hero-glass:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.32);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .pill-indigo {
+      background: #EEF2FF;
+      color: #312E81;
+      border: 1.5px solid #C7D2FE;
+    }
+
+    /* ==================== NAVBAR (CLEAN WHITE LIKE IMAGE 1) ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid #EEF2F8;
+      box-shadow: 0 4px 18px rgba(22, 22, 66, 0.05);
+      padding: 10px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-robot-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+      border: 1.5px solid #BFDBFE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-text strong {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--indigo-dark);
+      line-height: 1.15;
+    }
+
+    .nav-brand-text span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links li {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links li + li::before {
+      content: "";
+      width: 1px;
+      height: 18px;
+      background: #E2E8F0;
+      margin: 0 6px;
+    }
+
+    .nav-links a {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-links a:hover {
+      background: #EEF2FF;
+      color: var(--indigo-hero);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--indigo-dark);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 20px 18px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a.drawer-link {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      background: #F5F7FF;
+    }
+
+    /* ==================== 1. DEEP INDIGO-VIOLET HERO (IMAGE 1) ==================== */
+    .hero-section {
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.28) 0%, transparent 45%),
+        linear-gradient(135deg, #151540 0%, #23236B 48%, #3B2786 100%);
+      color: #FFFFFF;
+      padding: 52px 0 60px;
+      overflow: hidden;
+    }
+
+    .hero-stars-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 38% 82%, rgba(250,204,21,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 66% 14%, rgba(34,211,238,0.7), transparent),
+        radial-gradient(2px 2px at 88% 35%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 78% 86%, rgba(250,204,21,0.6), transparent);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .hero-glass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      color: #F1F5F9;
+      font-size: 0.9rem;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-size: 2.38rem;
+      font-weight: 900;
+      line-height: 1.32;
+      color: #FFFFFF;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #DBE4FF;
+      font-weight: 600;
+      max-width: 590px;
+      line-height: 1.75;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 2px;
+    }
+
+    .hero-trust-box {
+      width: 100%;
+      max-width: 600px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 12px 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-trust-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #F8FAFC;
+      line-height: 1.35;
+    }
+
+    .hero-trust-ico {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .hero-art-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-art-frame {
+      width: 100%;
+      max-width: 510px;
+      border-radius: 30px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(10, 12, 38, 0.52);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      background: #23236B;
+    }
+
+    .hero-art-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* ==================== COMMON SECTION HEADERS ==================== */
+    .section-block {
+      padding: 62px 0;
+    }
+
+    .section-block.ice {
+      background: linear-gradient(180deg, #F4F7FC 0%, #EDF3FB 100%);
+      border-top: 1px solid #E2EAF6;
+      border-bottom: 1px solid #E2EAF6;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 38px;
+    }
+
+    .section-header h2 {
+      font-size: 1.92rem;
+      font-weight: 900;
+      color: var(--indigo-dark);
+      margin-top: 10px;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* ==================== 2. WHY PARENTS CHOOSE US (4 CARDS) ==================== */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .why-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2EAF6;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #93C5FD;
+    }
+
+    .why-ico-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    .why-card.c-mint .why-ico-box { background: #D1FAE5; }
+    .why-card.c-blue .why-ico-box { background: #DBEAFE; }
+    .why-card.c-amber .why-ico-box { background: #FEF3C7; }
+    .why-card.c-purple .why-ico-box { background: #EDE9FE; }
+
+    .why-card h3 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--indigo-dark);
+      margin-bottom: 8px;
+    }
+
+    .why-card p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    /* ==================== 3. 8-ISLANDS CURRICULUM PATH (IMAGE 2) ==================== */
+    .curriculum-path-shell {
+      position: relative;
+      padding: 14px 6px;
+    }
+
+    .curriculum-connector-line {
+      position: absolute;
+      inset: 52px 48px 52px 48px;
+      border: 2.5px dashed #CBD8EE;
+      border-radius: 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .curriculum-bend-island {
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      background: #EDF3FB;
+      padding: 4px;
+      border-radius: 999px;
+      z-index: 1;
+    }
+
+    .curriculum-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 18px;
+    }
+
+    .island-lesson-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid #E1E9F6;
+      border-radius: 20px;
+      padding: 20px 16px 16px;
+      box-shadow: 0 8px 22px rgba(22, 22, 66, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .island-lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #818CF8;
+    }
+
+    .island-lesson-card.is-grad {
+      background: linear-gradient(160deg, #FFFBEB 0%, #FFFFFF 100%);
+      border-color: #FDE047;
+    }
+
+    .lesson-medal-corner {
+      position: absolute;
+      top: -12px;
+      right: -10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(22, 22, 66, 0.14);
+    }
+
+    .m-indigo { background: linear-gradient(135deg, #6366F1, #4338CA); color: #fff; }
+    .m-blue   { background: linear-gradient(135deg, #38BDF8, #2563EB); color: #fff; }
+    .m-purple { background: linear-gradient(135deg, #A855F7, #7C3AED); color: #fff; }
+    .m-gold   { background: linear-gradient(135deg, #FDE047, #F59E0B); color: #14213D; }
+    .m-pink   { background: linear-gradient(135deg, #F472B6, #9333EA); color: #fff; }
+    .m-coral  { background: linear-gradient(135deg, #FB923C, #EA580C); color: #fff; }
+    .m-mint   { background: linear-gradient(135deg, #34D399, #0D9488); color: #fff; }
+    .m-crown  { background: linear-gradient(135deg, #FACC15, #D97706); color: #14213D; }
+
+    .lesson-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-right: 14px;
+    }
+
+    .lesson-num-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 2px;
+    }
+
+    .island-lesson-card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--indigo-dark);
+      line-height: 1.35;
+    }
+
+    .lesson-emoji-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #F4F7FC;
+      border: 1px solid #E2E9F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .lesson-summary {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .lesson-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #334155;
+      text-align: center;
+    }
+
+    .island-lesson-card.is-grad .lesson-badge-pill {
+      background: #FEF3C7;
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+
+    /* ==================== 4. SESSION TIMELINE (45 MIN) ==================== */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .timeline-step {
+      background: #FFFFFF;
+      border: 1.5px solid #DCE7F5;
+      border-radius: var(--radius-lg);
+      padding: 20px 15px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .timeline-time {
+      background: linear-gradient(135deg, #272770, #3B2885);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 4px 13px;
+      border-radius: 999px;
+    }
+
+    .timeline-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: #FEF3C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+    }
+
+    .timeline-step h3 {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--indigo-dark);
+    }
+
+    .timeline-step p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==================== 5. POINTS & LEVELS ==================== */
+    .gamify-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+    }
+
+    .gamify-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E1E9F6;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gamify-card h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--indigo-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .points-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .point-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 15px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .point-val {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .point-val.gold { background: #FEF3C7; color: #92400E; }
+    .point-val.blue { background: #DBEAFE; color: #1D4ED8; }
+    .point-val.mint { background: #D1FAE5; color: #065F46; }
+
+    .no-penalty-note {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #ECFDF5;
+      border: 1.5px dashed #34D399;
+      color: #065F46;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .levels-track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .level-node {
+      flex: 1 1 95px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 13px 8px;
+      text-align: center;
+    }
+
+    .level-node.final {
+      background: linear-gradient(160deg, #FEF9C3, #FEF3C7);
+      border-color: #FACC15;
+    }
+
+    .level-node .lv-emoji {
+      font-size: 1.6rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .level-node strong {
+      font-size: 0.95rem;
+      color: var(--indigo-dark);
+    }
+
+    .level-arrow {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .grad-medal-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1E2563, #3B2786);
+      color: #FFFFFF;
+    }
+
+    .grad-medal-banner strong {
+      display: block;
+      color: #FDE047;
+      font-size: 0.98rem;
+    }
+
+    .grad-medal-banner p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #E2E8F0;
+    }
+
+    /* ==================== 6. FAQ ACCORDION ==================== */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #FFFFFF;
+      border: 1.5px solid #DCE7F5;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .faq-item.open {
+      border-color: var(--indigo-hero);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #EEF2FF;
+      color: var(--indigo-hero);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition), background var(--transition), color var(--transition);
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+      background: var(--indigo-hero);
+      color: #FFFFFF;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 12px 20px 16px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-weight: 600;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* ==================== 7. BOOKING SECTION (MATCHES IMAGE 2) ==================== */
+    .booking-section {
+      background: linear-gradient(180deg, #EEF3FB 0%, #E8EFFA 100%);
+      padding: 62px 0 70px;
+      border-top: 1px solid #DCE6F5;
+    }
+
+    .booking-heading {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--indigo-dark);
+      margin-bottom: 30px;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .booking-form-card {
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 28px 26px;
+      border: 1.5px solid #E2E9F5;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .booking-form-card h3 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--indigo-dark);
+      margin-bottom: 4px;
+    }
+
+    .booking-form-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: right;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.span-2 {
+      grid-column: span 2;
+    }
+
+    .form-field.span-3 {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--indigo-dark);
+    }
+
+    .form-field label .req {
+      color: var(--danger);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--indigo-dark);
+      font-size: 0.91rem;
+      font-weight: 700;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--indigo-hero);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(35, 35, 107, 0.12);
+    }
+
+    .wa-direct-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .booking-visual-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .booking-comic-frame {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #F2F6FC;
+      box-shadow: var(--shadow-md);
+      border: 3px solid #FFFFFF;
+    }
+
+    .booking-comic-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .booking-ribbon-caption {
+      margin-top: -16px;
+      position: relative;
+      z-index: 2;
+      background: #FEF3C7;
+      border: 2px solid #FACC15;
+      color: #78350F;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.22);
+    }
+
+    .form-error-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      border: 1.5px solid #FCA5A5;
+      color: #991B1B;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: none;
+      text-align: right;
+    }
+
+    .form-success-msg {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #ECFDF5;
+      border: 1.5px solid #6EE7B7;
+      color: #065F46;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: none;
+      text-align: right;
+    }
+
+    .form-success-msg a {
+      text-decoration: underline;
+      color: #047857;
+    }
+
+    /* ==================== MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 66, 0.62);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      color: var(--indigo-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .modal-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .modal-form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    /* ==================== FOOTER & FLOATING WHATSAPP PILL (IMAGE 1) ==================== */
+    .site-footer {
+      background: var(--indigo-dark);
+      color: #E2E8F0;
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--yellow);
+    }
+
+    .floating-wa-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 8px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--indigo-dark);
+      font-weight: 900;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 28px rgba(22, 22, 66, 0.22);
+      border: 1.5px solid #E2E8F0;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .floating-wa-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 34px rgba(22, 22, 66, 0.3);
+    }
+
+    .wa-circle-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25D366 0%, #16A34A 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wa-circle-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1060px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-menu-toggle {
+        display: inline-flex;
+      }
+      .hero-grid,
+      .gamify-grid,
+      .booking-layout {
+        grid-template-columns: 1fr;
+      }
+      .why-grid,
+      .curriculum-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .curriculum-connector-line,
+      .curriculum-bend-island {
+        display: none;
+      }
+      .timeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-title {
+        font-size: 1.95rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav-brand {
+        flex: 1;
+        min-width: 0;
+      }
+      .brand-robot-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+      }
+      .nav-brand-text strong {
+        font-size: 0.98rem;
+      }
+      .nav-brand-text span {
+        font-size: 0.72rem;
+      }
+      .nav-actions {
+        width: 100%;
+        gap: 8px;
+      }
+      .nav-actions .btn {
+        flex: 1;
+        padding: 9px 12px;
+        font-size: 0.85rem;
+      }
+      .hero-title {
+        font-size: 1.62rem;
+      }
+      .hero-trust-box {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .why-grid,
+      .curriculum-grid,
+      .timeline-grid,
+      .form-grid-3,
+      .modal-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-field.span-2 {
+        grid-column: 1;
+      }
+      .booking-form-card {
+        padding: 20px 16px;
+      }
+      .floating-wa-btn {
+        bottom: 16px;
+        right: 16px;
+        padding: 6px 8px 6px 13px;
+        font-size: 0.84rem;
+      }
+      .wa-circle-icon {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <div class="brand-robot-badge" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <line x1="32" y1="6" x2="32" y2="14" stroke="#3B82F6" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="5" r="4" fill="#FACC15"/>
+            <rect x="14" y="14" width="36" height="28" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+            <rect x="20" y="20" width="24" height="15" rx="7" fill="#161642"/>
+            <circle cx="27" cy="27.5" r="2.8" fill="#22D3EE"/>
+            <circle cx="37" cy="27.5" r="2.8" fill="#22D3EE"/>
+            <rect x="20" y="44" width="24" height="14" rx="7" fill="#3B82F6"/>
+            <circle cx="32" cy="51" r="4" fill="#FACC15"/>
+          </svg>
+        </div>
+        <div class="nav-brand-text">
+          <strong>مستكشف العالم الرقمي</strong>
+          <span>منصة تميّز التعليمية • TAMAYYUZ</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#top">الرئيسية</a></li>
+        <li><a href="#why-us">ليه تميّز؟</a></li>
+        <li><a href="#curriculum">منهج الدورة</a></li>
+        <li><a href="#session-flow">كيف تسير الحصة؟</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>
+      </ul>
+
+      <button type="button" class="nav-menu-toggle" id="mobile-nav-toggle" aria-label="فتح القائمة">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">
+          <span>دخول الطلاب</span>
+        </a>
+        <button type="button" class="btn btn-indigo" data-open-booking="الاشتراك في الكورس الكامل">
+          <span>اشترك الآن</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="روابط الجوال">
+      <a href="#top" class="drawer-link">الرئيسية</a>
+      <a href="#why-us" class="drawer-link">ليه تميّز؟</a>
+      <a href="#curriculum" class="drawer-link">رحلة الجزر الثمانية (منهج الدورة)</a>
+      <a href="#session-flow" class="drawer-link">كيف تسير الحصة؟</a>
+      <a href="#points-system" class="drawer-link">نظام النقاط والمستويات</a>
+      <a href="#faq" class="drawer-link">الأسئلة الشائعة</a>
+      <a href="#booking-section" class="drawer-link">احجز مقعد ابنك / اعرف التفاصيل</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section class="hero-section">
+      <div class="hero-stars-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-glass-badge">
+            <span>🎓</span>
+            <span>الفئة العمرية: 9 – 12 سنة • 8 حصص مباشرة • مشروع تخرج حقيقي</span>
+          </span>
+
+          <h1 class="hero-title">
+            حوّل شغف ابنك بالألعاب والإنترنت إلى مهارة حقيقية في الذكاء الاصطناعي!
+          </h1>
+
+          <p class="hero-desc">
+            كورس تفاعلي مباشر (8 حصص × 45 دقيقة) + منصة تعليمية بالأوسمة والنقاط لتعليم الأطفال من سن 9 إلى 12 سنة كيف يعمل العالم الرقمي والذكاء الاصطناعي بأمان وإبداع.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-hero-cta" data-open-booking="الاشتراك في الكورس الكامل">
+              <strong>اشترك في الكورس الآن 🚀</strong>
+              <small>تواصل مباشر عبر واتساب</small>
+            </button>
+            <a href="#curriculum" class="btn btn-hero-glass">
+              <span>استكشف المنهج (8 دروس) 👇</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-box">
+            <div class="hero-trust-cell">
+              <span class="hero-trust-ico">🔒</span>
+              <span>أمان رقمي تام</span>
+            </div>
+            <div class="hero-trust-cell">
+              <span class="hero-trust-ico">🏆</span>
+              <span>أوسمة ونقاط تحفيزية</span>
+            </div>
+            <div class="hero-trust-cell">
+              <span class="hero-trust-ico">📝</span>
+              <span>تقرير دوري للأهل</span>
+            </div>
+            <div class="hero-trust-cell">
+              <span class="hero-trust-ico">🎨</span>
+              <span>مشروع: قصة مصورة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art-wrap">
+          <div class="hero-art-frame">
+            <img
+              src="assets/images/landing/hero-ai-explorers.jpg"
+              alt="أطفال يتعلمون الذكاء الاصطناعي مع الروبوت الذكي في كورس مستكشف العالم الرقمي"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. WHY PARENTS CHOOSE US ==================== -->
+    <section id="why-us" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-indigo">⭐ ثقة أولياء الأمور</span>
+          <h2>ليه أولياء الأمور بيختاروا مستكشف العالم الرقمي؟</h2>
+          <p>تجربة تعليمية متوازنة تجمع بين المتعة والأمان التام والمتابعة الواضحة لولي الأمر بعد كل حصة.</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card c-mint">
+            <div class="why-ico-box">🛡️</div>
+            <h3>أمان رقمي تام</h3>
+            <p>بدون إنشاء حسابات شخصية للطفل على أدوات الذكاء الاصطناعي، وكل التطبيقات تحت إشراف المدرس.</p>
+          </article>
+
+          <article class="why-card c-blue">
+            <div class="why-ico-box">🎮</div>
+            <h3>تعلم تفاعلي بدون ملل</h3>
+            <p>الحصة 45 دقيقة يتغير فيها الإيقاع كل 7–10 دقائق، ونظام نقاط وأوسمة لا يخصم نقاطاً عند الخطأ («قريب جداً، جرب تاني»).</p>
+          </article>
+
+          <article class="why-card c-amber">
+            <div class="why-ico-box">💬</div>
+            <h3>تقرير دوري للأهل</h3>
+            <p>رسالة واتساب من 3 أسطر بعد كل حصة توضح ماذا تعلم الطفل، نقطة تميزه، والمهمة المنزلية.</p>
+          </article>
+
+          <article class="why-card c-purple">
+            <div class="why-ico-box">📖</div>
+            <h3>مشروع تخرج ملموس</h3>
+            <p>قصة مصورة رقمية متكاملة (5 صفحات) من تأليف الطفل وتوليد صورها بالذكاء الاصطناعي.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 8-ISLANDS CURRICULUM PATH ==================== -->
+    <section id="curriculum" class="section-block ice">
+      <div class="container">
+        <div class="section-header">
+          <h2>رحلة الجزر الثمانية 🏝️ منهج الدورة</h2>
+          <p>8 حصص تفاعلية ممتعة، كل حصة جزيرة جديدة، وسام جديد، ومهمة عملية على المنصة</p>
+        </div>
+
+        <div class="curriculum-path-shell">
+          <div class="curriculum-connector-line" aria-hidden="true"></div>
+          <div class="curriculum-bend-island" aria-hidden="true">🏝️</div>
+
+          <div class="curriculum-grid">
+            <article class="island-lesson-card">
+              <div class="lesson-medal-corner m-indigo" aria-hidden="true">🌍</div>
+              <div class="lesson-head-row">
+                <div>
+                  <span class="lesson-num-label">الدرس 1:</span>
+                  <h3>العالم الرقمي من حولنا</h3>
+                </div>
+                <div class="lesson-emoji-box">💻</div>
+              </div>
+              <p class="lesson-summary">البيكسل، لغة 0 و1، ودورة الإدخال والمعالجة والإخراج.</p>
+              <span class="lesson-badge-pill">🏅 وسام محقق العالم الرقمي</span>
+            </article>
+
+            <article class="island-lesson-card">
+              <div class="lesson-medal-corner m-blue" aria-hidden="true">🤖</div>
+              <div class="lesson-head-row">
+                <div>
+                  <span class="lesson-num-label">الدرس 2:</span>
+                  <h3>يعني إيه ذكاء اصطناعي؟</h3>
+                </div>
+                <div class="lesson-emoji-box">🧠</div>
+              </div>
+              <p class="lesson-summary">الفرق بين البرنامج العادي والذكاء الاصطناعي، وكيف يتعلم من الأنماط.</p>
+              <span class="lesson-badge-pill">🏅 وسام مروض الذكاء الاصطناعي</span>
+            </article>
+
+            <article class="island-lesson-card">
+              <div class="lesson-medal-corner m-purple" aria-hidden="true">🪄</div>
+              <div class="lesson-head-row">
+                <div>
+                  <span class="lesson-num-label">الدرس 3:</span>
+                  <h3>إزاي أتكلم مع الذكاء الاصطناعي؟</h3>
+                </div>
+                <div class="lesson-emoji-box">💬</div>
+              </div>
+              <p class="lesson-summary">مهارة كتابة الأوامر (Prompt) وتعديلها بالحوار.</p>
+              <span class="lesson-badge-pill">🏅 وسام مهندس الأوامر الصغير</span>
+            </article>
+
+            <article class="island-lesson-card">
+              <div class="lesson-medal-corner m-gold" aria-hidden="true">🕵️</div>
+              <div class="lesson-head-row">
+                <div>
+                  <span class="lesson-num-label">الدرس 4:</span>
+                  <h3>هل نصدق كل اللي بيقوله؟</h3>
+                </div>
+                <div class="lesson-emoji-box">🔍</div>
+              </div>
+              <p class="lesson-summary">الهلوسة، التحيز، ومهارات التحقق من المعلومات.</p>
+              <span class="lesson-badge-pill">🏅 وسام محقق الحقيقة الرقمي</span>
+            </article>
+
+            <article class="island-lesson-card">
+              <div class="lesson-medal-corner m-pink" aria-hidden="true">🎨</div>
+              <div class="lesson-head-row">
+                <div>
+                  <span class="lesson-num-label">الدرس 5:</span>
+                  <h3>نستخدم الذكاء الاصطناعي عشان نبدع</h3>
+                </div>
+                <div class="lesson-emoji-box">🖌️</div>
+              </div>
+              <p class="lesson-summary">الذكاء الاصطناعي التوليدي ووصف الصور.</p>
+              <span class="lesson-badge-pill">🏅 وسام فنان المستقبل الرقمي</span>
+            </article>
+
+            <article class="island-lesson-card">
+              <div class="lesson-medal-corner m-coral" aria-hidden="true">🎬</div>
+              <div class="lesson-head-row">
+                <div>
+                  <span class="lesson-num-label">الدرس 6:</span>
+                  <h3>نحول الفكرة لمشروع</h3>
+                </div>
+                <div class="lesson-emoji-box">🗺️</div>
+              </div>
+              <p class="lesson-summary">التخطيط المسبق (Storyboard) وثبات الشخصية.</p>
+              <span class="lesson-badge-pill">🏅 وسام مهندس القصص الرقمية</span>
+            </article>
+
+            <article class="island-lesson-card">
+              <div class="lesson-medal-corner m-mint" aria-hidden="true">🛡️</div>
+              <div class="lesson-head-row">
+                <div>
+                  <span class="lesson-num-label">الدرس 7:</span>
+                  <h3>الأمان والمسؤولية الرقمية</h3>
+                </div>
+                <div class="lesson-emoji-box">🔐</div>
+              </div>
+              <p class="lesson-summary">الخصوصية، التزييف العميق (Deepfake)، والمواطنة الرقمية.</p>
+              <span class="lesson-badge-pill">🏅 وسام البطل الرقمي المسؤول</span>
+            </article>
+
+            <article class="island-lesson-card is-grad">
+              <div class="lesson-medal-corner m-crown" aria-hidden="true">🎓</div>
+              <div class="lesson-head-row">
+                <div>
+                  <span class="lesson-num-label">الدرس 8:</span>
+                  <h3>التحدي النهائي والتخرج</h3>
+                </div>
+                <div class="lesson-emoji-box">🏆</div>
+              </div>
+              <p class="lesson-summary">إنتاج وعرض القصة المصورة من 5 صفحات واستلام الشهادة.</p>
+              <span class="lesson-badge-pill">🏅 وسام الخبير المستكشف 🎓</span>
+            </article>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:34px;">
+          <button type="button" class="btn btn-indigo btn-lg" data-open-booking="معرفة التفاصيل والمواعيد">
+            <i data-lucide="calendar-check"></i>
+            <span>احجز مقعد ابنك / اعرف التفاصيل</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SESSION TIMELINE (45 MIN) ==================== -->
+    <section id="session-flow" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-indigo">⏱️ 45 دقيقة بإيقاع ممتع</span>
+          <h2>كيف تسير الحصة؟</h2>
+          <p>تقسيم مدروس للحصة يغيّر الإيقاع كل 7–10 دقائق لضمان تركيز الطفل وحماسه من الدقيقة الأولى حتى النهاية.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="timeline-step">
+            <span class="timeline-time">0 – 5 د</span>
+            <div class="timeline-ico">👋</div>
+            <h3>الترحيب والمراجعة</h3>
+            <p>استقبال الأبطال ومراجعة سريعة لمهمة الحصة السابقة.</p>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-time">5 – 10 د</span>
+            <div class="timeline-ico">💡</div>
+            <h3>الحكاية ولغز الفضول</h3>
+            <p>قصة مشوقة ولغز يفتح شهية الطفل لاكتشاف فكرة الدرس.</p>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-time">10 – 25 د</span>
+            <div class="timeline-ico">🏠</div>
+            <h3>الاستكشاف والشرح</h3>
+            <p>تبسيط المفهوم بأمثلة ملموسة من البيت والألعاب اليومية.</p>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-time">25 – 38 د</span>
+            <div class="timeline-ico">🎯</div>
+            <h3>المهمة والتطبيق العملي</h3>
+            <p>تطبيق تفاعلي حي على المنصة بإشراف وتوجيه مباشر من المدرب.</p>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-time">38 – 45 د</span>
+            <div class="timeline-ico">🏅</div>
+            <h3>الختام واستلام الوسام</h3>
+            <p>منح وسام الحصة وفتح الجزيرة التالية على خريطة المغامرة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. POINTS & LEVELS SYSTEM ==================== -->
+    <section id="points-system" class="section-block ice">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-indigo">⭐ تحفيز ذكي وإيجابي</span>
+          <h2>نظام النقاط والمستويات</h2>
+          <p>تحفيز يشجع الطفل على المحاولة والتفكير دون خوف من الخطأ أو مقارنة سلبية.</p>
+        </div>
+
+        <div class="gamify-grid">
+          <div class="gamify-card">
+            <h3><span>⭐</span> كيف يكسب ابنك النقاط؟</h3>
+            <div class="points-list">
+              <div class="point-row">
+                <span>🎯 إجابة صحيحة من أول مرة</span>
+                <span class="point-val gold">+20 نقطة</span>
+              </div>
+              <div class="point-row">
+                <span>🔁 محاولة ثانية ناجحة</span>
+                <span class="point-val blue">+10 نقاط</span>
+              </div>
+              <div class="point-row">
+                <span>🛠️ إتمام المهمة العملية</span>
+                <span class="point-val mint">+30 نقطة</span>
+              </div>
+            </div>
+            <div class="no-penalty-note">
+              💚 لا يتم خصم أي نقاط عند الخطأ أبداً — نُشجع الطفل برسالة: «قريب جداً، جرب تاني!»
+            </div>
+          </div>
+
+          <div class="gamify-card">
+            <h3><span>🚀</span> رحلة التدرج في المستويات</h3>
+            <div class="levels-track">
+              <div class="level-node">
+                <span class="lv-emoji">🌱</span>
+                <strong>مبتدئ</strong>
+              </div>
+              <span class="level-arrow">←</span>
+              <div class="level-node">
+                <span class="lv-emoji">🧭</span>
+                <strong>مستكشف</strong>
+              </div>
+              <span class="level-arrow">←</span>
+              <div class="level-node">
+                <span class="lv-emoji">⚡</span>
+                <strong>بارع</strong>
+              </div>
+              <span class="level-arrow">←</span>
+              <div class="level-node final">
+                <span class="lv-emoji">👑</span>
+                <strong>خبير</strong>
+              </div>
+            </div>
+
+            <div class="grad-medal-banner">
+              <div style="font-size:2.3rem;flex-shrink:0;">🏅</div>
+              <div>
+                <strong>وسام الخبير المستكشف عند التخرج</strong>
+                <p>مع شهادة تخرج رسمية باسم الطالب وعرض قصته المصورة ذات الـ 5 صفحات في مهرجان الأبطال.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FAQ ACCORDION ==================== -->
+    <section id="faq" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-indigo">❓ إجابات سريعة للأهل</span>
+          <h2>الأسئلة الشائعة</h2>
+          <p>كل ما يهمك معرفته قبل حجز مقعد ابنك في كورس مستكشف العالم الرقمي.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>هل يحتاج ابني لخبرة سابقة في البرمجة؟</span>
+              <span class="faq-icon"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></span>
+            </button>
+            <div class="faq-answer">
+              لا أبداً! الكورس مصمم خصيصاً للأطفال من سن 9 إلى 12 سنة بدون أي خبرة مسبقة في البرمجة أو الذكاء الاصطناعي، ونبدأ من الصفر بأسلوب قصصي وأمثلة من الحياة اليومية والألعاب.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>هل سيقوم ابني بإنشاء حسابات على مواقع الذكاء الاصطناعي؟</span>
+              <span class="faq-icon"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></span>
+            </button>
+            <div class="faq-answer">
+              لا، حرصاً على الأمان الرقمي الكامل لا ينشئ الطفل أي حسابات شخصية على أدوات الذكاء الاصطناعي الخارجية؛ كل الأنشطة والتدريبات تتم داخل منصتنا أو تحت إشراف مباشر من المدرب.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>ما هي المتطلبات التقنية لحضور الحصص؟</span>
+              <span class="faq-icon"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></span>
+            </button>
+            <div class="faq-answer">
+              جهاز كمبيوتر أو لابتوب (أو تابلت) واتصال مستقر بالإنترنت فقط، مع متصفح عادي للدخول إلى حساب الطالب الخاص على منصة تميّز.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>كيف أتابع مستوى ابني وما تعلمه في كل حصة؟</span>
+              <span class="faq-icon"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></span>
+            </button>
+            <div class="faq-answer">
+              بعد كل حصة تصلك رسالة واتساب مختصرة من 3 أسطر توضح ما تعلمه ابنك، ونقطة تميزه، والمهمة المنزلية البسيطة، بالإضافة إلى متابعة تقدم الجزر والأوسمة داخل لوحة الطالب.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>ما هو مشروع التخرج الذي ينفذه الطفل في نهاية الكورس؟</span>
+              <span class="faq-icon"><i data-lucide="chevron-down" style="width:18px;height:18px;"></i></span>
+            </button>
+            <div class="faq-answer">
+              ينهي الطفل الرحلة بإنتاج قصة مصورة رقمية متكاملة من 5 صفحات من تأليفه واختياره الشخصي، مع مراجعتها وفق قواعد الأمان، ثم عرضها واستلام وسام الخبير المستكشف وشهادة التخرج الرسمية.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. BOOKING SECTION (IMAGE 2) ==================== -->
+    <section id="booking-section" class="booking-section">
+      <div class="container">
+        <h2 class="booking-heading">اشترك في الدورة الآن 🚀</h2>
+
+        <div class="booking-layout">
+          <div class="booking-form-card">
+            <h3>احجز مقعد طفلك وابدأ الرحلة فوراً</h3>
+            <p class="booking-form-sub">املأ البيانات وسيتم توجيهك مباشرة إلى واتساب للتأكيد والاشتراك</p>
+
+            <form class="wa-booking-form" data-form-id="inline" novalidate>
+              <div class="form-grid-3">
+                <div class="form-field">
+                  <label>اسم ولي الأمر <span class="req">*</span></label>
+                  <input type="text" name="parentName" placeholder="الاسم الكامل" required />
+                </div>
+
+                <div class="form-field">
+                  <label>اسم الطالب <span class="req">*</span></label>
+                  <input type="text" name="studentName" placeholder="اسم طفلك / طفلتك" required />
+                </div>
+
+                <div class="form-field">
+                  <label>عمر الطالب</label>
+                  <select name="studentAge">
+                    <option value="9 سنوات">9 سنوات</option>
+                    <option value="10 سنوات" selected>10 سنوات</option>
+                    <option value="11 سنة">11 سنة</option>
+                    <option value="12 سنة">12 سنة</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label>رقم واتساب ولي الأمر <span class="req">*</span></label>
+                  <input type="tel" name="parentPhone" placeholder="مثال: 01012345678" required />
+                </div>
+
+                <div class="form-field">
+                  <label>نوع الطلب</label>
+                  <select name="requestType">
+                    <option value="الاشتراك في الكورس الكامل">الاشتراك في الكورس الكامل</option>
+                    <option value="معرفة التفاصيل والمواعيد">معرفة التفاصيل والمواعيد</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label>ملاحظات أو استفسار إضافي</label>
+                  <input type="text" name="notes" placeholder="أي تفاصيل تود مشاركتها معنا (اختياري)" />
+                </div>
+              </div>
+
+              <div class="form-error-msg" role="alert"></div>
+              <div class="form-success-msg" role="status"></div>
+
+              <button type="submit" class="btn btn-wa btn-lg" style="width:100%;margin-top:18px;">
+                <i data-lucide="message-circle"></i>
+                <span>إرسال عبر واتساب</span>
+              </button>
+
+              <div class="wa-direct-note">يتم التواصل معكم مباشرة على الرقم: 201550527744</div>
+            </form>
+          </div>
+
+          <div class="booking-visual-col">
+            <div class="booking-comic-frame">
+              <img
+                src="assets/images/landing/booking-comic-hero.jpg"
+                alt="طفل يحمل جهازاً لوحياً يعرض قصة مصورة من 5 صفحات كمشروع تخرج"
+                loading="lazy"
+              />
+            </div>
+            <div class="booking-ribbon-caption">مشروع التخرج: قصة مصورة من 5 صفحات!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-size:1.05rem;color:#FFFFFF;">تميّز • مستكشف العالم الرقمي</strong>
+        <div style="font-size:0.84rem;color:#C7D2FE;">كورس تفاعلي مباشر للأطفال من سن 9 إلى 12 سنة</div>
+      </div>
+      <div class="footer-links">
+        <a href="#why-us">ليه تميّز؟</a>
+        <a href="#curriculum">المنهج</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="index.html">دخول الطلاب</a>
+        <a href="https://wa.me/201550527744?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%20%D9%85%D8%B3%D8%AA%D9%83%D8%B4%D9%81%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A" target="_blank" rel="noopener noreferrer">واتساب: 201550527744+</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOKING MODAL ==================== -->
+  <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="pill pill-indigo" style="font-size:0.78rem;padding:4px 12px;margin-bottom:4px;">حجز واستفسار عبر واتساب</span>
+          <h3 id="booking-modal-title" style="font-size:1.25rem;font-weight:900;color:var(--indigo-dark);">احجز مقعد ابنك / اعرف التفاصيل</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-booking-modal" aria-label="إغلاق النافذة">✕</button>
+      </div>
+
+      <form class="wa-booking-form" data-form-id="modal" novalidate>
+        <div class="modal-form-grid">
+          <div class="form-field">
+            <label>اسم ولي الأمر <span class="req">*</span></label>
+            <input type="text" name="parentName" placeholder="الاسم الكامل" required />
+          </div>
+
+          <div class="form-field">
+            <label>اسم الطالب <span class="req">*</span></label>
+            <input type="text" name="studentName" placeholder="اسم طفلك / طفلتك" required />
+          </div>
+
+          <div class="form-field">
+            <label>عمر الطالب</label>
+            <select name="studentAge">
+              <option value="9 سنوات">9 سنوات</option>
+              <option value="10 سنوات" selected>10 سنوات</option>
+              <option value="11 سنة">11 سنة</option>
+              <option value="12 سنة">12 سنة</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>رقم واتساب ولي الأمر <span class="req">*</span></label>
+            <input type="tel" name="parentPhone" placeholder="مثال: 01012345678" required />
+          </div>
+
+          <div class="form-field full">
+            <label>نوع الطلب</label>
+            <select name="requestType" id="modal-request-type">
+              <option value="الاشتراك في الكورس الكامل">الاشتراك في الكورس الكامل</option>
+              <option value="معرفة التفاصيل والمواعيد">معرفة التفاصيل والمواعيد</option>
+            </select>
+          </div>
+
+          <div class="form-field full">
+            <label>ملاحظات أو استفسار إضافي (اختياري)</label>
+            <textarea name="notes" rows="2" placeholder="أي مواعيد مفضلة أو استفسار ترغب في إضافته..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-error-msg" role="alert"></div>
+        <div class="form-success-msg" role="status"></div>
+
+        <button type="submit" class="btn btn-wa btn-lg" style="width:100%;margin-top:16px;">
+          <i data-lucide="message-circle"></i>
+          <span>إرسال عبر واتساب</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP PILL (IMAGE 1) ==================== -->
+  <a
+    href="https://wa.me/201550527744?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%20%D9%85%D8%B3%D8%AA%D9%83%D8%B4%D9%81%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A"
+    class="floating-wa-btn"
+    id="floating-whatsapp-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="تواصل معنا عبر واتساب"
+  >
+    <span class="wa-circle-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.01 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.6 4.47 1.72 6.41L3.1 29.1l6.86-1.8a12.75 12.75 0 0 0 6.05 1.54h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2Zm7.45 18.2c-.31.88-1.82 1.69-2.52 1.79-.65.1-1.47.14-2.37-.15-.55-.17-1.26-.41-2.16-.8-3.8-1.64-6.28-5.48-6.47-5.73-.19-.25-1.55-2.06-1.55-3.93 0-1.87.98-2.79 1.33-3.17.35-.38.76-.48 1.01-.48.25 0 .51.01.73.02.23.01.54-.09.85.65.31.76 1.07 2.61 1.16 2.8.1.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.5-.57.67-.19.19-.39.4-.17.78.22.38.98 1.62 2.11 2.62 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.95-1.1 1.2-1.48.25-.38.51-.32.85-.19.35.13 2.22 1.05 2.6 1.24.38.19.63.28.73.44.09.16.09.92-.22 1.8Z"/>
+      </svg>
+    </span>
+    <span>تواصل معنا</span>
+  </a>
+
+  <script>
+    (() => {
+      const WHATSAPP_NUMBER = '201550527744';
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // Mobile Navigation Drawer
+      const menuBtn = document.getElementById('mobile-nav-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener('click', () => {
+          mobileDrawer.classList.toggle('open');
+        });
+        mobileDrawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.remove('open');
+          });
+        });
+      }
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const isOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((el) => {
+            el.classList.remove('open');
+            const btn = el.querySelector('.faq-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // Booking Modal Controls
+      const bookingModal = document.getElementById('booking-modal');
+      const closeModalBtn = document.getElementById('close-booking-modal');
+      const modalRequestSelect = document.getElementById('modal-request-type');
+
+      function openBookingModal(defaultRequestType) {
+        if (!bookingModal) return;
+        if (defaultRequestType && modalRequestSelect) {
+          modalRequestSelect.value = defaultRequestType;
+        }
+        bookingModal.classList.add('open');
+        const firstInput = bookingModal.querySelector('input[name="parentName"]');
+        if (firstInput) setTimeout(() => firstInput.focus(), 60);
+      }
+
+      function closeBookingModal() {
+        if (!bookingModal) return;
+        bookingModal.classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-open-booking]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBookingModal(btn.dataset.openBooking);
+        });
+      });
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeBookingModal);
+      }
+
+      if (bookingModal) {
+        bookingModal.addEventListener('click', (e) => {
+          if (e.target === bookingModal) closeBookingModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && bookingModal && bookingModal.classList.contains('open')) {
+          closeBookingModal();
+        }
+      });
+
+      // WhatsApp Booking Form Handler (Inline + Modal)
+      document.querySelectorAll('.wa-booking-form').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const errBox = form.querySelector('.form-error-msg');
+          const okBox = form.querySelector('.form-success-msg');
+          errBox.style.display = 'none';
+          okBox.style.display = 'none';
+
+          const parentName = String(form.elements.parentName.value || '').trim();
+          const studentName = String(form.elements.studentName.value || '').trim();
+          const studentAge = String(form.elements.studentAge.value || '').trim();
+          const parentPhone = String(form.elements.parentPhone.value || '').trim();
+          const requestType = String(form.elements.requestType.value || '').trim();
+          const notes = String(form.elements.notes.value || '').trim();
+
+          if (!parentName) {
+            errBox.textContent = 'من فضلك أدخل اسم ولي الأمر.';
+            errBox.style.display = 'block';
+            form.elements.parentName.focus();
+            return;
+          }
+          if (!studentName) {
+            errBox.textContent = 'من فضلك أدخل اسم الطالب.';
+            errBox.style.display = 'block';
+            form.elements.studentName.focus();
+            return;
+          }
+          if (!parentPhone || parentPhone.replace(/\D/g, '').length < 8) {
+            errBox.textContent = 'من فضلك أدخل رقم واتساب صحيحاً للتواصل.';
+            errBox.style.display = 'block';
+            form.elements.parentPhone.focus();
+            return;
+          }
+
+          const lines = [
+            'مرحباً فريق تميّز، أرغب في التواصل بخصوص كورس مستكشف العالم الرقمي:',
+            `• نوع الطلب: ${requestType}`,
+            `• اسم ولي الأمر: ${parentName}`,
+            `• اسم الطالب: ${studentName}`,
+            `• عمر الطالب: ${studentAge}`,
+            `• رقم واتساب ولي الأمر: ${parentPhone}`
+          ];
+          if (notes) {
+            lines.push(`• ملاحظات إضافية: ${notes}`);
+          }
+
+          const messageText = lines.join('\n');
+          const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
+
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+          okBox.innerHTML = `✅ تم تجهيز رسالتك وفتح واتساب! إذا لم يفتح تلقائياً، <a href="${waUrl}" target="_blank" rel="noopener noreferrer">اضغط هنا للإرسال عبر واتساب</a>.`;
+          okBox.style.display = 'block';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

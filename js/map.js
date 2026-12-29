@@ -243,7 +243,17 @@ window.TAMAYYUZ_MAP = (() => {
              <path d="M-3 -1 V-3.5 A3 3 0 0 1 3 -3.5 V-1" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
            </g>`;
 
-      const shortTitle = lesson.titleAr.length > 22 ? `${lesson.titleAr.slice(0, 20)}...` : lesson.titleAr;
+      const MINI_TITLES = {
+        1: 'العالم الرقمي',
+        2: 'يعني إيه ذكاء اصطناعي؟',
+        3: 'كيف نتحدث مع الذكاء؟',
+        4: 'هل نصدق كل شيء؟',
+        5: 'الذكاء المبدع',
+        6: 'من فكرة لمشروع',
+        7: 'التكنولوجيا بأمان',
+        8: 'التحدي النهائي'
+      };
+      const shortTitle = MINI_TITLES[lesson.id] || (lesson.titleAr.length > 22 ? `${lesson.titleAr.slice(0, 20)}...` : lesson.titleAr);
 
       return `
         <g transform="translate(${pos.x}, ${pos.y})" opacity="${opacity}">
